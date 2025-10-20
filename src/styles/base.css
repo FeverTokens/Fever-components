@@ -1,0 +1,4172 @@
+/**
+ * Fever Component Library - Base Styles
+ * Complete CSS system with Tailwind and design tokens
+ * Self-contained and ready for any project
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base layer: Form element defaults with Fever brand colors */
+@layer base {
+  /* Set default accent color for all checkboxes and radios */
+  [type='checkbox'],
+  [type='radio'] {
+    accent-color: var(--fever-primary);
+  }
+
+  /* Set accent color for date/time inputs (calendar picker) */
+  [type='date'],
+  [type='datetime-local'],
+  [type='month'],
+  [type='time'],
+  [type='week'] {
+    accent-color: var(--fever-primary);
+  }
+
+  /* Date input calendar picker icon - make it red */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+  input[type="month"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="week"]::-webkit-calendar-picker-indicator {
+    filter: invert(35%) sepia(89%) saturate(2476%) hue-rotate(340deg) brightness(97%) contrast(90%);
+    cursor: pointer;
+  }
+
+  /* Focus states for form elements - use Fever red instead of blue */
+  [type='text']:focus,
+  [type='email']:focus,
+  [type='url']:focus,
+  [type='password']:focus,
+  [type='number']:focus,
+  [type='date']:focus,
+  [type='datetime-local']:focus,
+  [type='month']:focus,
+  [type='search']:focus,
+  [type='tel']:focus,
+  [type='time']:focus,
+  [type='week']:focus,
+  [multiple]:focus,
+  textarea:focus,
+  select:focus {
+    --tw-ring-color: color-mix(in srgb, var(--fever-primary) 50%, transparent);
+    border-color: var(--fever-border-focus);
+  }
+
+  /* Checkbox and radio focus states */
+  [type='checkbox']:focus,
+  [type='radio']:focus {
+    --tw-ring-color: color-mix(in srgb, var(--fever-primary) 50%, transparent);
+    border-color: var(--fever-border-focus);
+  }
+}
+
+/* EXO Font Face Declarations */
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'EXO';
+  src: url('/fonts/Exo-Italic-VariableFont_wght.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Global font application */
+html, body {
+  font-family: 'EXO', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Tailwind-style utility classes for icons */
+.w-3 { width: 0.75rem; }
+.h-3 { height: 0.75rem; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.w-5 { width: 1.25rem; }
+.h-5 { height: 1.25rem; }
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
+
+/* Removed conflicting SVG styles that override icon colors */
+/* Note: text-black, text-white, and color utilities now use Tailwind variables from config */
+
+
+.cursor-pointer { cursor: pointer; }
+.transition-all { transition: all 0.2s ease; }
+.duration-200 { transition-duration: 200ms; }
+
+.hover\:scale-110:hover { transform: scale(1.1); }
+.hover\:opacity-80:hover { opacity: 0.8; }
+
+/* CSS Custom Properties from our tokens */
+:root {
+  /* Primary & Brand Colors */
+  --fever-red: #ff0000;
+  --fever-light: #ff7f7f;
+  --fever-black: #000000;
+  --fever-primary: #ff0000;
+  --fever-primary-light: #ff7f7f;
+  --fever-primary-dark: #dc2626;
+  --fever-primary-foreground: #ffffff;
+
+  /* Status Colors */
+  --fever-success: #dcfce7;
+  --fever-success-text: #166534;
+  --fever-warning: #fff4ed;
+  --fever-warning-text: #ff6b35;
+  --fever-error: #fef2f2;
+  --fever-error-text: #ef4444;
+  --fever-error-strong: #ef4444;
+  --fever-info: #eff6ff;
+  --fever-info-text: #1d4ed8;
+
+  /* Metric-Specific Colors for Financial/Data Visualization */
+  --fever-metric-positive: #059669;     /* Professional green - more sophisticated than success */
+  --fever-metric-positive-light: #10b981; /* Slightly lighter for hover states */
+  --fever-metric-negative: #dc2626;     /* More muted red - less alarming than error */
+  --fever-metric-negative-light: #ef4444; /* Brighter for emphasis when needed */
+  --fever-metric-neutral: #6b7280;     /* Refined gray for no-change states */
+  --fever-metric-neutral-light: #9ca3af; /* Lighter neutral for subtle states */
+
+  /* Background Colors */
+  --fever-background: #ffffff;
+  --fever-background-subtle: #f6f6f6;
+  --fever-background-inverse: #000000;
+  --fever-background-muted: #f1f5f9;
+
+  /* Text Colors */
+  --fever-text: #000000;
+  --fever-text-secondary: #64748b;
+  --fever-text-tertiary: #94a3b8;
+  --fever-text-disabled: #747474;
+  --fever-text-inverse: #ffffff;
+  --fever-text-hover: #ef4444;
+
+  /* Border Colors */
+  --fever-border: #e2e8f0;
+  --fever-border-strong: #64748b;
+  --fever-border-subtle: #f1f5f9;
+  --fever-border-focus: #ef4444;
+
+  /* Enhanced gray scale - RGB format for Tailwind */
+  --gray-0: 255 255 255; /* #ffffff */
+  --gray-50: 250 250 250; /* #fafafa */
+  --gray-100: 241 241 241; /* #f1f1f1 */
+  --gray-200: 227 227 227; /* #e3e3e3 */
+  --gray-300: 223 223 223; /* #dfdfdf */
+  --gray-400: 146 146 146; /* #929292 */
+  --gray-500: 102 102 102; /* #666666 */
+  --gray-600: 72 72 72; /* #484848 */
+  --gray-700: 51 51 51; /* #333333 */
+  --gray-800: 34 34 34; /* #222222 */
+  --gray-900: 17 17 17; /* #111111 */
+  --gray-1000: 0 0 0; /* #000000 */
+
+  /* Fever gray colors for components */
+  --fever-gray-600: rgb(72, 72, 72); /* #484848 - dark gray for light theme */
+  --fever-gray-600-border: rgb(64, 64, 64); /* Slightly darker border */
+  --fever-gray-text: #ffffff; /* White text for light theme */
+  --fever-gray-content: rgba(255, 255, 255, 0.7); /* Lighter content text - same in both themes */
+
+  /* Chart colors for analytics */
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+
+  /* Border radius token */
+  --radius: 0.5rem;
+
+  /* Tailwind-compatible CSS variables (HSL format) */
+  --border: 220 13% 91%; /* Light gray border #e2e8f0 */
+  --input: 220 13% 91%; /* Light gray input border #e2e8f0 */
+  --ring: 0 84% 60%; /* Red focus ring #ef4444 */
+  --background: 0 0% 100%; /* White background */
+  --foreground: 0 0% 0%; /* Black text */
+  --card: 0 0% 100%; /* White cards */
+  --card-foreground: 0 0% 0%; /* Black card text */
+  --popover: 0 0% 100%; /* White popover */
+  --popover-foreground: 0 0% 0%; /* Black popover text */
+  --primary: 0 84% 60%; /* Red primary */
+  --primary-foreground: 0 0% 100%; /* White on red */
+  --secondary: 210 17% 98%; /* Light gray secondary */
+  --secondary-foreground: 222 47% 11%; /* Dark text on light */
+  --muted: 210 40% 96%; /* Muted background */
+  --muted-foreground: 215 16% 47%; /* Muted text */
+  --accent: 210 40% 96%; /* Accent background */
+  --accent-foreground: 222 47% 11%; /* Accent text */
+  --destructive: 0 84% 60%; /* Red destructive */
+  --destructive-foreground: 0 0% 100%; /* White on red */
+
+  /* Icon Sizes */
+  --fever-icon-xs: 12px;
+  --fever-icon-sm: 16px;
+  --fever-icon-base: 16px;
+  --fever-icon-lg: 20px;
+  --fever-icon-xl: 24px;
+  --fever-icon-2xl: 32px;
+
+  /* Icon Colors */
+  --fever-icon: #000000;
+  --fever-icon-secondary: #64748b;
+  --fever-icon-disabled: #747474;
+  --fever-icon-accent: #ef4444;
+  --fever-icon-hover: #ff7f7f;
+
+  /* Interactive States */
+  --fever-accent-selected: #ef4444;
+  --fever-accent-hover: #ff7f7f;
+
+  /* Surface Colors */
+  --fever-surface-elevated: rgba(255, 255, 255, 1);
+  --fever-surface-muted: #f6f6f6;
+  --fever-surface-overlay: rgba(255, 255, 255, 0.95);
+
+  /* Typography Scale */
+  --fever-text-xs: 0.75rem;
+  --fever-text-sm: 0.875rem;
+  --fever-text-base: 1rem;
+  --fever-text-lg: 1.125rem;
+  --fever-text-xl: 1.25rem;
+  --fever-text-2xl: 1.5rem;
+  --fever-text-3xl: 1.875rem;
+
+  /* Font Weights */
+  --fever-font-light: 300;
+  --fever-font-normal: 400;
+  --fever-font-medium: 400;
+  --fever-font-semibold: 400;
+  --fever-font-bold: 700;
+
+  /* Line Heights */
+  --fever-leading-tight: 1.25;
+  --fever-leading-normal: 1.5;
+  --fever-leading-relaxed: 1.625;
+
+  /* Spacing Scale */
+  --fever-spacing-1: 0.25rem;
+  --fever-spacing-2: 0.5rem;
+  --fever-spacing-3: 0.75rem;
+  --fever-spacing-4: 1rem;
+  --fever-spacing-6: 1.5rem;
+  --fever-spacing-8: 2rem;
+
+  /* Border Radius */
+  --fever-radius-sm: 0.125rem;
+  --fever-radius: 0.25rem;
+  --fever-radius-md: 0.375rem;
+  --fever-radius-lg: 0.5rem;
+  --fever-radius-xl: 0.75rem;
+  --fever-radius-2xl: 1rem;
+  --fever-radius-3xl: 1.5rem;
+  --fever-radius-full: 9999px;
+
+  /* Shadows */
+  --fever-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --fever-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --fever-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --fever-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Dark Theme - Applied when .dark class is present on html or body */
+.dark {
+  /* Primary & Brand Colors - Keep Fever red consistent! */
+  --fever-black: #ffffff;
+  --fever-primary: #ff0000;
+  --fever-primary-light: #ff7f7f;
+  --fever-primary-dark: #dc2626;
+  --fever-primary-foreground: #ffffff;
+
+  /* Status Colors */
+  --fever-success: #14532d;
+  --fever-success-text: #86efac;
+  --fever-warning: #451a03;
+  --fever-warning-text: #fdba74;
+  --fever-error: #450a0a;
+  --fever-error-text: #fca5a5;
+  --fever-error-strong: #f87171;
+  --fever-info: #172554;
+  --fever-info-text: #93c5fd;
+
+  /* Metric-Specific Colors */
+  --fever-metric-positive: #34d399;
+  --fever-metric-positive-light: #6ee7b7;
+  --fever-metric-negative: #f87171;
+  --fever-metric-negative-light: #fca5a5;
+  --fever-metric-neutral: #9ca3af;
+  --fever-metric-neutral-light: #d1d5db;
+
+  /* Background Colors */
+  --fever-background: #0a0a0a;
+  --fever-background-subtle: #1a1a1a;
+  --fever-background-inverse: #ffffff;
+  --fever-background-muted: #171717;
+
+  /* Text Colors */
+  --fever-text: #e5e5e5;
+  --fever-text-secondary: #a1a1aa;
+  --fever-text-tertiary: #71717a;
+  --fever-text-disabled: #52525b;
+  --fever-text-inverse: #0a0a0a;
+  --fever-text-hover: #f87171;
+
+  /* Border Colors */
+  --fever-border: #27272a;
+  --fever-border-strong: #52525b;
+  --fever-border-subtle: #18181b;
+  --fever-border-focus: #f87171;
+
+  /* Icon Colors */
+  --fever-icon: #e5e5e5;
+  --fever-icon-secondary: #a1a1aa;
+  --fever-icon-disabled: #52525b;
+  --fever-icon-accent: #f87171;
+  --fever-icon-hover: #fca5a5;
+
+  /* Interactive States */
+  --fever-accent-selected: #f87171;
+  --fever-accent-hover: #fca5a5;
+
+  /* Surface Colors */
+  --fever-surface-elevated: rgba(26, 26, 26, 1);
+  --fever-surface-muted: #1a1a1a;
+  --fever-surface-overlay: rgba(10, 10, 10, 0.95);
+
+  /* Glassmorphism */
+  --fever-glassmorphic: rgba(255, 255, 255, 0.05);
+  --fever-glassmorphic-border: rgba(255, 255, 255, 0.1);
+
+  /* Shadows - Stronger in dark mode */
+  --fever-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --fever-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+  --fever-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.6), 0 2px 4px -2px rgb(0 0 0 / 0.6);
+  --fever-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.7), 0 4px 6px -4px rgb(0 0 0 / 0.7);
+
+  /* Gray scale - Inverted for dark mode */
+  --gray-0: 10 10 10;        /* Dark background */
+  --gray-50: 23 23 23;       /* Very dark */
+  --gray-100: 39 39 39;      /* Dark */
+  --gray-200: 64 64 64;      /* Medium-dark */
+  --gray-300: 82 82 82;      /* Medium */
+  --gray-400: 115 115 115;   /* Neutral */
+  --gray-500: 161 161 161;   /* Light-neutral */
+  --gray-600: 212 212 212;   /* Light */
+  --gray-700: 229 229 229;   /* Very light */
+  --gray-800: 241 241 241;   /* Almost white */
+  --gray-900: 250 250 250;   /* Nearly white */
+  --gray-1000: 255 255 255;  /* White text */
+
+  /* Fever gray colors for components - adjusted for dark theme */
+  --fever-gray-600: rgb(72, 72, 72); /* Keep same gray-600 for consistency */
+  --fever-gray-600-border: rgb(64, 64, 64); /* Slightly darker border */
+  --fever-gray-text: #000000; /* Black text for dark theme */
+  --fever-gray-content: rgba(255, 255, 255, 0.7); /* Same lighter gray as light theme */
+
+  /* Tailwind-compatible HSL overrides for dark mode */
+  --background: 0 0% 4%;      /* #0a0a0a */
+  --foreground: 0 0% 98%;     /* #fafafa */
+  --card: 0 0% 10%;           /* Dark card */
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;   /* Darker border */
+  --input: 240 3.7% 15.9%;
+  --ring: 0 84% 72%;          /* Lighter red for dark mode #f87171 */
+  --primary: 0 84% 72%;       /* Lighter red for dark mode #f87171 */
+  --primary-foreground: 0 0% 100%;
+  --destructive: 0 84% 72%;   /* Lighter red for dark mode #f87171 */
+  --destructive-foreground: 0 0% 100%;
+}
+
+
+/* Base Typography Classes */
+.fever-text-h1 {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-3xl);
+  font-weight: var(--fever-font-bold);
+  line-height: var(--fever-leading-tight);
+  color: var(--fever-text);
+}
+
+.fever-text-h2 {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-2xl);
+  font-weight: var(--fever-font-bold);
+  line-height: var(--fever-leading-tight);
+  color: var(--fever-text);
+}
+
+.fever-text-h3 {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-xl);
+  font-weight: var(--fever-font-bold);
+  line-height: var(--fever-leading-normal);
+  color: var(--fever-text);
+}
+
+.fever-text-body {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-base);
+  font-weight: var(--fever-font-normal);
+  line-height: var(--fever-leading-normal);
+  color: var(--fever-text);
+}
+
+.fever-text-label {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-normal);
+  line-height: var(--fever-leading-normal);
+  color: var(--fever-text);
+}
+
+.fever-text-caption {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-xs);
+  font-weight: var(--fever-font-normal);
+  line-height: var(--fever-leading-normal);
+  color: var(--fever-text-secondary);
+}
+
+.fever-text-h4 {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-lg);
+  font-weight: var(--fever-font-medium);
+  line-height: var(--fever-leading-normal);
+  color: var(--fever-text);
+}
+
+/* Utility Classes */
+.fever-transition {
+  transition: all 0.15s ease-in-out;
+}
+
+/* Hover Effects for Cards */
+.hover\:shadow-lg:hover {
+  box-shadow: var(--fever-shadow-lg);
+}
+
+.hover\:shadow-md:hover {
+  box-shadow: var(--fever-shadow-md);
+}
+
+.hover\:-translate-y-1:hover {
+  transform: translateY(-0.25rem);
+}
+
+.fever-focus-ring:focus {
+  outline: 2px solid var(--fever-border-focus);
+  outline-offset: 2px;
+}
+
+.fever-surface-elevated {
+  background-color: var(--fever-surface-elevated);
+  box-shadow: var(--fever-shadow-sm);
+}
+
+/* Match UI validation surface classes */
+.surface-elevated {
+  background-color: var(--fever-surface-elevated);
+  box-shadow: var(--fever-shadow-sm);
+}
+
+.bg-surface-muted {
+  background-color: var(--fever-surface-muted);
+}
+
+.border-stroke {
+  border-color: var(--fever-border-subtle);
+}
+
+/* Component Base Styles */
+.fever-component {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+  color: var(--fever-text);
+}
+
+.fever-component *,
+.fever-component *::before,
+.fever-component *::after {
+  box-sizing: inherit;
+}
+
+/* Text Color Rules Based on Background Contrast */
+
+/* Text color classes - replaced aggressive attribute selectors with explicit classes */
+.fever-text-on-light {
+  color: var(--fever-text);
+}
+
+.fever-surface-elevated {
+  color: var(--fever-text);
+}
+
+.fever-text-on-dark {
+  color: var(--fever-text-inverse);
+}
+
+.fever-text-on-primary {
+  color: var(--fever-primary-foreground);
+}
+
+.fever-text-on-success {
+  color: var(--fever-success-text);
+}
+
+.fever-text-on-warning {
+  color: var(--fever-warning-text);
+}
+
+.fever-text-on-error {
+  color: var(--fever-error-text);
+}
+
+/* Proper text defaults for fever components */
+.fever-component {
+  color: var(--fever-text);
+}
+
+/* Removed aggressive defensive CSS rule that was causing inheritance conflicts */
+
+.fever-component h1,
+.fever-component h2,
+.fever-component h3,
+.fever-component h4,
+.fever-component h5,
+.fever-component h6 {
+  color: var(--fever-text);
+}
+
+.fever-component p,
+.fever-component span,
+.fever-component div,
+.fever-component label {
+  color: inherit;
+}
+
+/* Override for secondary text when needed */
+.fever-text-secondary-override {
+  color: var(--fever-text-secondary);
+}
+
+/* Utility classes for manual color application */
+.fever-text-primary {
+  color: var(--fever-primary);
+}
+
+.fever-text-default {
+  color: var(--fever-text);
+}
+
+.fever-text-secondary {
+  color: var(--fever-text-secondary);
+}
+
+.fever-text-white {
+  color: var(--fever-text-inverse);
+}
+
+/* Background-specific text color utilities */
+.fever-bg-light {
+  background-color: var(--fever-background);
+  color: var(--fever-text);
+}
+
+.fever-bg-dark {
+  background-color: var(--fever-background-inverse);
+  color: var(--fever-text-inverse);
+}
+
+.fever-bg-primary {
+  background-color: var(--fever-primary);
+  color: var(--fever-primary-foreground);
+}
+
+/* Icon System - Based on UI Validation */
+/* Icon color utilities */
+.icon-default {
+  color: var(--fever-icon);
+}
+
+.icon-secondary {
+  color: var(--fever-icon-secondary);
+}
+
+.icon-success {
+  color: var(--fever-success-text);
+}
+
+.icon-warning {
+  color: var(--fever-warning-text);
+}
+
+.icon-error {
+  color: var(--fever-error-text);
+}
+
+.icon-accent {
+  color: var(--fever-icon-accent);
+}
+
+.icon-hover {
+  color: var(--fever-icon-hover);
+}
+
+.icon-inverse {
+  color: var(--fever-text-inverse);
+}
+
+/* Icon hover effects */
+.icon-interactive {
+  transition: color 0.15s ease-in-out;
+}
+
+.icon-interactive:hover {
+  color: var(--fever-icon-hover);
+}
+
+/* Icon sizes - maintain w-5 h-5 pattern from UI validation */
+.w-5 { width: 1.25rem; }
+.h-5 { height: 1.25rem; }
+.w-4 { width: 1rem; }
+.h-4 { height: 1rem; }
+.w-6 { width: 1.5rem; }
+.h-6 { height: 1.5rem; }
+
+/* Layout and Spacing Utilities */
+.fever-space-y-8 > * + * {
+  margin-top: var(--fever-spacing-8);
+}
+
+.fever-space-y-6 > * + * {
+  margin-top: var(--fever-spacing-6);
+}
+
+.fever-space-y-4 > * + * {
+  margin-top: var(--fever-spacing-4);
+}
+
+.fever-space-y-3 > * + * {
+  margin-top: var(--fever-spacing-3);
+}
+
+.fever-space-y-2 > * + * {
+  margin-top: var(--fever-spacing-2);
+}
+
+.fever-space-y-1 > * + * {
+  margin-top: var(--fever-spacing-1);
+}
+
+.fever-space-y-3 > * + * {
+  margin-top: var(--fever-spacing-3);
+}
+
+.fever-mb-6 {
+  margin-bottom: var(--fever-spacing-6);
+}
+
+.fever-mb-4 {
+  margin-bottom: var(--fever-spacing-4);
+}
+
+.fever-mb-3 {
+  margin-bottom: var(--fever-spacing-3);
+}
+
+.fever-mb-2 {
+  margin-bottom: var(--fever-spacing-2);
+}
+
+.fever-p-6 {
+  padding: var(--fever-spacing-6);
+}
+
+/* Grid Utilities */
+.fever-grid {
+  display: grid;
+}
+
+.fever-grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fever-grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fever-grid-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.fever-grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.fever-gap-3 {
+  gap: var(--fever-spacing-3);
+}
+
+.fever-gap-4 {
+  gap: var(--fever-spacing-4);
+}
+
+.fever-gap-2 {
+  gap: var(--fever-spacing-2);
+}
+
+.fever-gap-6 {
+  gap: var(--fever-spacing-6);
+}
+
+/* Text Alignment */
+.fever-text-center {
+  text-align: center;
+}
+
+/* Font Weight */
+.fever-font-medium {
+  font-weight: var(--fever-font-medium);
+}
+
+.fever-font-bold {
+  font-weight: var(--fever-font-bold);
+}
+
+/* Borders */
+.fever-border {
+  border: 1px solid var(--fever-border);
+}
+
+.fever-border-gray-200 {
+  border: 1px solid #e5e7eb;
+}
+
+.fever-rounded-lg {
+  border-radius: var(--fever-radius-lg);
+}
+
+.fever-rounded-xl {
+  border-radius: var(--fever-radius-xl);
+}
+
+.fever-rounded-2xl {
+  border-radius: var(--fever-radius-2xl);
+}
+
+.fever-rounded-3xl {
+  border-radius: var(--fever-radius-3xl);
+}
+
+.rounded-t-3xl {
+  border-top-left-radius: var(--fever-radius-3xl);
+  border-top-right-radius: var(--fever-radius-3xl);
+}
+
+.rounded-b-3xl {
+  border-bottom-left-radius: var(--fever-radius-3xl);
+  border-bottom-right-radius: var(--fever-radius-3xl);
+}
+
+.rounded-t-2xl {
+  border-top-left-radius: var(--fever-radius-2xl);
+  border-top-right-radius: var(--fever-radius-2xl);
+}
+
+.rounded-b-2xl {
+  border-bottom-left-radius: var(--fever-radius-2xl);
+  border-bottom-right-radius: var(--fever-radius-2xl);
+}
+
+.rounded-t-xl {
+  border-top-left-radius: var(--fever-radius-xl);
+  border-top-right-radius: var(--fever-radius-xl);
+}
+
+/* Flexbox utilities */
+.fever-flex {
+  display: flex;
+}
+
+.fever-flex-col {
+  flex-direction: column;
+}
+
+.fever-items-center {
+  align-items: center;
+}
+
+.fever-justify-center {
+  justify-content: center;
+}
+
+.fever-mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Width and Height utilities */
+.fever-w-16 {
+  width: 4rem;
+}
+
+.fever-h-16 {
+  height: 4rem;
+}
+
+/* Responsive design utilities */
+@media (min-width: 768px) {
+  .fever-md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:fever-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .fever-lg\:grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lg\:fever-grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .lg\:fever-grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Additional spacing utilities */
+.fever-mr-2 {
+  margin-right: var(--fever-spacing-2);
+}
+
+.fever-ml-2 {
+  margin-left: var(--fever-spacing-2);
+}
+
+.fever-mt-6 {
+  margin-top: var(--fever-spacing-6);
+}
+
+/* Flexbox utilities */
+.fever-flex-wrap {
+  flex-wrap: wrap;
+}
+
+/* Background utilities */
+.fever-bg-accent-selected {
+  background-color: var(--fever-accent-selected);
+  color: var(--fever-primary);
+}
+
+.fever-bg-hover {
+  background-color: var(--fever-background-subtle);
+}
+
+/* Transitions */
+.fever-transition-colors {
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+/* Overflow utilities */
+.fever-overflow-hidden {
+  overflow: hidden;
+}
+
+/* Animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== LOADING SPINNER - Extracted from UI Validation ===== */
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: var(--fever-spacing-2);
+}
+
+/* ===== BUTTON SYSTEM - Extracted from UI Validation ===== */
+.btn {
+  /* Base button styles */
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-bold);
+  padding: var(--fever-spacing-3) var(--fever-spacing-4);
+  border-radius: var(--fever-radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fever-spacing-2);
+  transition: all 0.2s cubic-bezier(0, 0, 0.2, 1);
+  text-decoration: none;
+  line-height: var(--fever-leading-tight);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Button sizes */
+.btn-sm {
+  font-size: var(--fever-text-xs);
+  padding: calc(var(--fever-spacing-2) + 2px) var(--fever-spacing-3);
+}
+
+.btn-lg {
+  font-size: var(--fever-text-base);
+  padding: var(--fever-spacing-4) var(--fever-spacing-6);
+}
+
+/* Button variants */
+.btn-primary {
+  background-color: var(--fever-primary);
+  color: var(--fever-primary-foreground);
+  border-color: var(--fever-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--fever-background);
+  border-color: var(--fever-primary);
+  color: var(--fever-text);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* Context-aware button hovers */
+.fever-surface-elevated .btn-primary:hover:not(:disabled),
+.surface-elevated .btn-primary:hover:not(:disabled) {
+  background-color: var(--fever-primary-dark);
+  border-color: var(--fever-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--fever-shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--fever-primary);
+  color: var(--fever-primary-foreground);
+  border-color: var(--fever-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--fever-background);
+  color: var(--fever-text);
+  border-color: var(--fever-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--fever-text-secondary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--fever-background-subtle);
+  color: var(--fever-text);
+  transform: translateY(-1px);
+}
+
+.btn-destructive {
+  background-color: var(--fever-error-strong);
+  color: #ffffff;
+  border-color: var(--fever-error-strong);
+}
+
+.btn-destructive:hover:not(:disabled) {
+  background-color: var(--fever-primary-dark);
+  border-color: var(--fever-primary-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--fever-text);
+  border-color: var(--fever-border);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--fever-background-subtle);
+  border-color: var(--fever-primary);
+  color: var(--fever-primary);
+  transform: translateY(-1px);
+}
+
+/* Light variants for dark backgrounds */
+.btn-light {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.btn-light:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  border-color: transparent;
+}
+
+.btn-ghost-light:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-light:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+/* Icon buttons */
+.btn-icon {
+  padding: var(--fever-spacing-3);
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-icon-sm {
+  padding: var(--fever-spacing-2);
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ===== INPUT SYSTEM - Extracted from UI Validation ===== */
+.input {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-sm);
+  padding: var(--fever-spacing-3) var(--fever-spacing-4);
+  border: 1px solid var(--fever-border);
+  border-radius: var(--fever-radius-md);
+  background-color: var(--fever-background);
+  color: var(--fever-text);
+  transition: all 0.2s cubic-bezier(0, 0, 0.2, 1);
+  width: 100%;
+  line-height: var(--fever-leading-normal);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--fever-border-focus);
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 0.1);
+}
+
+.input:disabled {
+  background-color: var(--fever-background-subtle);
+  color: var(--fever-text-disabled);
+  cursor: not-allowed;
+}
+
+.input::placeholder {
+  color: var(--fever-text-tertiary);
+}
+
+/* Input variants */
+.input-error {
+  border-color: var(--fever-error-text);
+}
+
+.input-error:focus {
+  border-color: var(--fever-error-text);
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 0.1);
+}
+
+.input-success {
+  border-color: #166534;
+}
+
+/* Input groups */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon {
+  padding-left: calc(var(--fever-spacing-6) + var(--fever-spacing-4));
+}
+
+.input-icon {
+  position: absolute;
+  left: var(--fever-spacing-4);
+  color: var(--fever-icon-secondary);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Handle icons inside input-icon wrapper - use specificity instead of !important */
+body .input-icon.input-icon > * {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+
+/* ===== LABEL SYSTEM - Extracted from UI Validation ===== */
+.label {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-medium);
+  color: var(--fever-text);
+  margin-bottom: var(--fever-spacing-2);
+  display: block;
+}
+
+/* Input helper text */
+.input-error-text {
+  font-size: var(--fever-text-xs);
+  color: #ef4444;
+  margin-top: var(--fever-spacing-2);
+  display: block;
+}
+
+.input-success-text {
+  font-size: var(--fever-text-xs);
+  color: #166534;
+  margin-top: var(--fever-spacing-2);
+  display: block;
+}
+
+.input-helper-text {
+  font-size: var(--fever-text-xs);
+  color: var(--fever-text-secondary);
+  margin-top: var(--fever-spacing-2);
+  display: block;
+}
+
+/* ============================================
+   CHECKBOX COMPONENT STYLES
+   ============================================ */
+
+.checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fever-spacing-1);
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: var(--fever-spacing-2);
+}
+
+.checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--fever-border);
+  border-radius: var(--fever-radius-sm);
+  background-color: var(--fever-background);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0, 0, 0.2, 1);
+  flex-shrink: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+}
+
+.checkbox:hover:not(:disabled) {
+  border-color: var(--fever-primary);
+}
+
+.checkbox:checked {
+  background-color: var(--fever-primary);
+  border-color: var(--fever-primary);
+}
+
+.checkbox:checked:hover:not(:disabled) {
+  background-color: #dc2626; /* Darker red on hover */
+  border-color: #dc2626;
+}
+
+.checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.375rem;
+  height: 0.625rem;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.checkbox:focus {
+  outline: none;
+  border-color: var(--fever-border-focus);
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 0.1);
+}
+
+.checkbox:focus-visible {
+  outline: none;
+  border-color: var(--fever-primary);
+  box-shadow: 0 0 0 3px rgb(239 68 68 / 0.1);
+}
+
+.checkbox:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.checkbox:disabled {
+  background-color: var(--fever-background-subtle);
+  border-color: var(--fever-border);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.checkbox-error {
+  border-color: #ef4444;
+}
+
+.checkbox-error:checked {
+  background-color: #ef4444;
+  border-color: #ef4444;
+}
+
+.checkbox-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.checkbox-lg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.checkbox-label {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ============================================
+   PASSWORD INPUT COMPONENT STYLES
+   ============================================ */
+
+.password-toggle {
+  position: absolute;
+  right: var(--fever-spacing-3);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--fever-text-secondary);
+  cursor: pointer;
+  padding: var(--fever-spacing-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  z-index: 10;
+}
+
+.password-toggle:hover {
+  color: var(--fever-text);
+}
+
+.password-toggle:focus {
+  outline: none;
+  color: var(--fever-primary);
+}
+
+/* Adjust input padding when password toggle is present */
+.input-group .input {
+  padding-right: 2.75rem;
+}
+
+/* ============================================
+   PASSWORD STRENGTH COMPONENT STYLES
+   ============================================ */
+
+.password-strength {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fever-spacing-2);
+  margin-top: var(--fever-spacing-2);
+}
+
+.password-strength-bars {
+  display: flex;
+  gap: var(--fever-spacing-2);
+  width: 100%;
+}
+
+.password-strength-bar {
+  height: 0.25rem;
+  flex: 1;
+  background-color: #e5e7eb;
+  border-radius: var(--fever-radius-full);
+  transition: background-color 0.3s ease;
+}
+
+.password-strength-bar-active {
+  background-color: currentColor;
+}
+
+.password-strength-label {
+  font-family: 'EXO', system-ui, -apple-system, sans-serif;
+  font-size: var(--fever-text-xs);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Additional fever utilities for Card sections */
+.fever-transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.fever-relative {
+  position: relative;
+}
+
+.fever-absolute {
+  position: absolute;
+}
+
+.fever-justify-between {
+  justify-content: space-between;
+}
+
+/* Grid system extensions for cards */
+.fever-grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .md\:fever-grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Fever hover utilities */
+.fever-hover-shadow {
+  box-shadow: var(--fever-shadow);
+  transition: box-shadow 0.2s ease;
+}
+
+.fever-hover-shadow:hover {
+  box-shadow: var(--fever-shadow-lg);
+}
+
+.fever-hover-lift {
+  box-shadow: var(--fever-shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.fever-hover-lift:hover {
+  box-shadow: var(--fever-shadow-md);
+  transform: translateY(-4px);
+}
+
+.fever-hover-none {
+  /* No hover effects */
+}
+
+/* Progress Component Styles */
+.fever-progress-container {
+  width: 100%;
+}
+
+.fever-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--fever-spacing-2);
+}
+
+.fever-progress-label {
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-medium);
+  color: var(--fever-text);
+}
+
+.fever-progress-value {
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-medium);
+  color: var(--fever-text-secondary);
+}
+
+/* Progress Track */
+.fever-progress-track {
+  width: 100%;
+  border-radius: var(--fever-radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.fever-progress-default {
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-progress-success {
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-progress-warning {
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-progress-error {
+  background-color: #fee2e2; /* Light red background for error track */
+}
+
+/* Progress Sizes */
+.fever-progress-sm {
+  height: 4px;
+}
+
+.fever-progress-default-size {
+  height: 8px;
+}
+
+.fever-progress-lg {
+  height: 12px;
+}
+
+/* Progress Bar */
+.fever-progress-bar {
+  height: 100%;
+  border-radius: var(--fever-radius-full);
+  transition: width 0.3s ease;
+}
+
+.fever-progress-bar-default {
+  background-color: var(--fever-primary);
+}
+
+.fever-progress-bar-success {
+  background-color: var(--fever-metric-positive);
+}
+
+.fever-progress-bar-warning {
+  background-color: var(--fever-warning-text);
+}
+
+.fever-progress-bar-error {
+  background-color: var(--fever-metric-negative);
+  box-shadow: 0 0 0 1px var(--fever-metric-negative); /* Subtle glow for emphasis */
+}
+
+/* Indeterminate Animation */
+@keyframes fever-progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.fever-progress-bar[style*="fever-progress-indeterminate"] {
+  animation: fever-progress-indeterminate 1.5s ease-in-out infinite;
+  width: 40%;
+}
+
+/* Spinner Component Styles */
+.fever-spinner-container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fever-spacing-2);
+}
+
+.fever-spinner-label {
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-medium);
+  color: var(--fever-text-secondary);
+  text-align: center;
+}
+
+/* Base Spinner */
+.fever-spinner {
+  border-radius: 50%;
+  animation: spin linear infinite;
+  border-style: solid;
+  border-color: transparent;
+}
+
+/* Spinner Variants */
+.fever-spinner-default {
+  border-top-color: var(--fever-primary);
+  border-right-color: var(--fever-primary);
+}
+
+.fever-spinner-success {
+  border-top-color: var(--fever-success-text);
+  border-right-color: var(--fever-success-text);
+}
+
+.fever-spinner-warning {
+  border-top-color: var(--fever-warning-text);
+  border-right-color: var(--fever-warning-text);
+}
+
+.fever-spinner-error {
+  border-top-color: #dc2626;
+  border-right-color: #dc2626;
+}
+
+/* Spinner Sizes */
+.fever-spinner-xs {
+  width: 12px;
+  height: 12px;
+  border-width: 1px;
+}
+
+.fever-spinner-sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.fever-spinner-default-size {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+}
+
+.fever-spinner-lg {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+.fever-spinner-xl {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+/* Spinner Speeds */
+.fever-spinner-slow {
+  animation-duration: 2s;
+}
+
+.fever-spinner-speed-default {
+  animation-duration: 1s;
+}
+
+.fever-spinner-fast {
+  animation-duration: 0.5s;
+}
+
+/* Screen Reader Only */
+.fever-spinner-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===============================================
+   SKELETON COMPONENT STYLES
+   =============================================== */
+
+/* Base Skeleton */
+.fever-skeleton {
+  background-color: #e5e7eb;
+  border-radius: var(--fever-radius);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Skeleton Variants */
+.fever-skeleton-default {
+  border-radius: var(--fever-radius);
+  height: 1rem;
+}
+
+.fever-skeleton-text {
+  border-radius: var(--fever-radius);
+  height: 0.875rem;
+  width: 100%;
+}
+
+.fever-skeleton-circular {
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.fever-skeleton-rectangular {
+  border-radius: var(--fever-radius);
+  width: 100%;
+  height: 100%;
+}
+
+/* Skeleton Animations */
+.fever-skeleton-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.fever-skeleton-wave::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  height: 100%;
+  width: 150%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: wave 2s infinite;
+}
+
+.fever-skeleton-no-animation {
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes wave {
+  0% {
+    left: -150%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ===============================================
+   SEARCH COMPONENT STYLES
+   =============================================== */
+/* Search component now uses Tailwind utility classes - no custom CSS needed */
+
+/* ===============================================
+   PROGRESS RING COMPONENT STYLES
+   =============================================== */
+
+/* Progress Ring Container */
+.fever-progress-ring {
+  display: inline-block;
+  font-family: var(--fever-font-family);
+}
+
+.fever-progress-ring-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* SVG Styling */
+.fever-progress-ring-svg {
+  transform: rotate(-90deg); /* Start from top */
+  display: block;
+}
+
+/* Track (background circle) */
+.fever-progress-ring-track {
+  stroke: var(--fever-background-subtle);
+  stroke-width: 2;
+  transition: stroke 0.2s ease-in-out;
+}
+
+/* Progress circle */
+.fever-progress-ring-progress {
+  stroke: var(--fever-primary);
+  stroke-width: 2;
+  transition: stroke-dasharray 0.5s ease-out, stroke 0.2s ease-in-out;
+  transform-origin: center;
+}
+
+/* Animated progress */
+.fever-progress-ring-animated {
+  animation: fever-progress-ring-dash 1s ease-out;
+}
+
+@keyframes fever-progress-ring-dash {
+  from {
+    stroke-dasharray: 0, 100;
+  }
+}
+
+/* Center content */
+.fever-progress-ring-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fever-progress-ring-value {
+  font-size: var(--fever-text-lg);
+  font-weight: var(--fever-font-bold);
+  color: var(--fever-primary);
+  line-height: 1;
+}
+
+.fever-progress-ring-label {
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text-secondary);
+  margin-top: 0.25rem;
+  line-height: 1.2;
+}
+
+/* Progress Ring Variants */
+.fever-progress-ring-default .fever-progress-ring-progress {
+  stroke: var(--fever-primary);
+}
+
+.fever-progress-ring-default .fever-progress-ring-value {
+  color: var(--fever-primary);
+}
+
+.fever-progress-ring-success .fever-progress-ring-progress {
+  stroke: var(--fever-success-text);
+}
+
+.fever-progress-ring-success .fever-progress-ring-value {
+  color: var(--fever-success-text);
+}
+
+.fever-progress-ring-warning .fever-progress-ring-progress {
+  stroke: var(--fever-warning-text);
+}
+
+.fever-progress-ring-warning .fever-progress-ring-value {
+  color: var(--fever-warning-text);
+}
+
+.fever-progress-ring-error .fever-progress-ring-progress {
+  stroke: var(--fever-error-text);
+}
+
+.fever-progress-ring-error .fever-progress-ring-value {
+  color: var(--fever-error-text);
+}
+
+/* Progress Ring Sizes */
+.fever-progress-ring-sm .fever-progress-ring-value {
+  font-size: var(--fever-text-base);
+}
+
+.fever-progress-ring-sm .fever-progress-ring-label {
+  font-size: var(--fever-text-xs);
+}
+
+.fever-progress-ring-default-size .fever-progress-ring-value {
+  font-size: var(--fever-text-xl);
+}
+
+.fever-progress-ring-default-size .fever-progress-ring-label {
+  font-size: var(--fever-text-sm);
+}
+
+.fever-progress-ring-lg .fever-progress-ring-value {
+  font-size: var(--fever-text-2xl);
+}
+
+.fever-progress-ring-lg .fever-progress-ring-label {
+  font-size: var(--fever-text-base);
+}
+
+.fever-progress-ring-xl .fever-progress-ring-value {
+  font-size: var(--fever-text-3xl);
+}
+
+.fever-progress-ring-xl .fever-progress-ring-label {
+  font-size: var(--fever-text-lg);
+}
+
+/* Progress Ring Thickness */
+.fever-progress-ring-thin .fever-progress-ring-track,
+.fever-progress-ring-thin .fever-progress-ring-progress {
+  stroke-width: 1;
+}
+
+.fever-progress-ring-thickness-default .fever-progress-ring-track,
+.fever-progress-ring-thickness-default .fever-progress-ring-progress {
+  stroke-width: 2;
+}
+
+.fever-progress-ring-thick .fever-progress-ring-track,
+.fever-progress-ring-thick .fever-progress-ring-progress {
+  stroke-width: 3;
+}
+
+/* ===============================================
+   BAR CHART COMPONENT STYLES
+   =============================================== */
+
+/* Bar Chart Container */
+.fever-bar-chart {
+  width: 100%;
+  font-family: var(--fever-font-family);
+}
+
+.fever-bar-chart-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bar Chart Spacing */
+.fever-bar-chart-spacing-tight {
+  gap: var(--fever-spacing-1);
+}
+
+.fever-bar-chart-spacing-default {
+  gap: var(--fever-spacing-3);
+}
+
+.fever-bar-chart-spacing-loose {
+  gap: var(--fever-spacing-4);
+}
+
+/* Bar Chart Item */
+.fever-bar-chart-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2rem; /* Ensure consistent item height */
+}
+
+.fever-bar-chart-left-label {
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text);
+  width: 4rem; /* Fixed width instead of min/max */
+  text-align: left;
+  margin-right: var(--fever-spacing-3);
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.fever-bar-chart-right-label {
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text-secondary);
+  width: 5rem; /* Fixed width for consistent alignment */
+  text-align: right;
+  margin-left: var(--fever-spacing-3);
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+/* Bar Container and Bar */
+.fever-bar-chart-bar-container {
+  flex: 1;
+  height: 1.5rem; /* Default height - 24px */
+  background-color: var(--fever-background-subtle);
+  border-radius: var(--fever-radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.fever-bar-chart-bar {
+  height: 100%;
+  border-radius: var(--fever-radius-full);
+  transition: width 0.7s ease-out;
+  background-color: var(--fever-primary);
+}
+
+/* Animation keyframes */
+@keyframes fever-bar-chart-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--target-width, 0%);
+  }
+}
+
+/* Bar Chart Variants */
+.fever-bar-chart-default .fever-bar-chart-bar,
+.fever-bar-chart-bar-default {
+  background-color: var(--fever-primary);
+}
+
+.fever-bar-chart-success .fever-bar-chart-bar,
+.fever-bar-chart-bar-success {
+  background-color: var(--fever-metric-positive);
+}
+
+.fever-bar-chart-warning .fever-bar-chart-bar,
+.fever-bar-chart-bar-warning {
+  background-color: var(--fever-warning-text);
+}
+
+.fever-bar-chart-error .fever-bar-chart-bar,
+.fever-bar-chart-bar-error {
+  background-color: var(--fever-metric-negative);
+}
+
+/* Mixed variant allows individual bar colors */
+.fever-bar-chart-mixed .fever-bar-chart-bar {
+  background-color: var(--fever-primary); /* Fallback */
+}
+
+/* Bar Chart Sizes */
+.fever-bar-chart-sm {
+  font-size: var(--fever-text-xs);
+}
+
+.fever-bar-chart-sm .fever-bar-chart-item {
+  min-height: 1.5rem; /* Smaller item height for sm */
+}
+
+.fever-bar-chart-sm .fever-bar-chart-bar-container {
+  height: 1rem; /* 16px */
+}
+
+.fever-bar-chart-sm .fever-bar-chart-left-label {
+  font-size: var(--fever-text-xs);
+  width: 3rem; /* Fixed width for sm */
+}
+
+.fever-bar-chart-sm .fever-bar-chart-right-label {
+  font-size: var(--fever-text-xs);
+  width: 4rem; /* Fixed width for sm */
+}
+
+.fever-bar-chart-sm .fever-bar-chart-left-label {
+  margin-right: var(--fever-spacing-2); /* Tighter spacing for sm */
+}
+
+.fever-bar-chart-sm .fever-bar-chart-right-label {
+  margin-left: var(--fever-spacing-2);
+}
+
+.fever-bar-chart-default-size .fever-bar-chart-item {
+  min-height: 2rem; /* Standard item height */
+}
+
+.fever-bar-chart-default-size .fever-bar-chart-bar-container {
+  height: 1.5rem; /* 24px */
+}
+
+.fever-bar-chart-lg .fever-bar-chart-item {
+  min-height: 2.5rem; /* Larger item height for lg */
+}
+
+.fever-bar-chart-lg .fever-bar-chart-bar-container {
+  height: 2rem; /* 32px */
+}
+
+.fever-bar-chart-lg .fever-bar-chart-left-label {
+  font-size: var(--fever-text-base);
+  width: 5rem; /* Fixed width for lg */
+}
+
+.fever-bar-chart-lg .fever-bar-chart-right-label {
+  font-size: var(--fever-text-base);
+  width: 6rem; /* Fixed width for lg */
+}
+
+.fever-bar-chart-lg .fever-bar-chart-left-label {
+  margin-right: var(--fever-spacing-4); /* More generous spacing for lg */
+}
+
+.fever-bar-chart-lg .fever-bar-chart-right-label {
+  margin-left: var(--fever-spacing-4);
+}
+
+/* Vertical Orientation (for future use) */
+.fever-bar-chart-vertical {
+  height: 300px; /* Default height for vertical charts */
+}
+
+.fever-bar-chart-vertical .fever-bar-chart-container {
+  flex-direction: row;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.fever-bar-chart-vertical .fever-bar-chart-item {
+  flex-direction: column;
+  height: 100%;
+  width: auto;
+  flex: 1;
+}
+
+.fever-bar-chart-vertical .fever-bar-chart-bar-container {
+  width: 2rem;
+  height: 100%;
+  flex: 1;
+}
+
+.fever-bar-chart-vertical .fever-bar-chart-bar {
+  width: 100%;
+  height: 0;
+  transition: height 0.7s ease-out;
+}
+
+.fever-bar-chart-vertical .fever-bar-chart-animated {
+  animation: fever-bar-chart-grow-vertical 0.8s ease-out forwards;
+  height: 0;
+}
+
+@keyframes fever-bar-chart-grow-vertical {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--target-height, 0%);
+  }
+}
+
+/* ===============================================
+   METRIC CARD COMPONENT STYLES
+   =============================================== */
+
+/* Base MetricCard styles */
+.fever-metric-card {
+  border-radius: var(--fever-radius-lg);
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Variants */
+.fever-metric-card-elevated {
+  background-color: var(--fever-background);
+  border: 1px solid var(--fever-border);
+  box-shadow: var(--fever-shadow-sm);
+}
+
+.fever-metric-card-elevated:hover {
+  box-shadow: var(--fever-shadow-md);
+  transform: translateY(-1px);
+}
+
+.fever-metric-card-muted {
+  background-color: var(--fever-background-subtle);
+  border: 1px solid var(--fever-border-subtle);
+}
+
+.fever-metric-card-ghost {
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+.fever-metric-card-ghost:hover {
+  background-color: var(--fever-background-subtle);
+  border-color: var(--fever-border-subtle);
+}
+
+/* Size variants */
+.fever-metric-card-sm {
+  padding: var(--fever-spacing-3);
+}
+
+.fever-metric-card-default {
+  padding: var(--fever-spacing-4);
+}
+
+.fever-metric-card-lg {
+  padding: var(--fever-spacing-6);
+}
+
+/* Header layout */
+.fever-metric-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--fever-spacing-2);
+}
+
+.fever-metric-card-title {
+  font-size: var(--fever-text-sm);
+  font-weight: 500;
+  color: var(--fever-text-secondary);
+  line-height: 1.4;
+}
+
+.fever-metric-card-icon-container {
+  display: flex;
+  align-items: center;
+  gap: var(--fever-spacing-1);
+}
+
+.fever-metric-card-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--fever-text-tertiary);
+  flex-shrink: 0;
+}
+
+.fever-metric-card-trend-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.fever-metric-card-trend-arrow {
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Main value */
+.fever-metric-card-value {
+  font-size: var(--fever-text-2xl);
+  font-weight: 700;
+  color: var(--fever-text-primary);
+  line-height: 1.2;
+  margin-bottom: var(--fever-spacing-1);
+}
+
+/* Footer area */
+.fever-metric-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fever-spacing-1);
+}
+
+.fever-metric-card-change {
+  font-size: var(--fever-text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ===============================================
+   DEFENSIVE COLOR CLASSES WITH !IMPORTANT
+   =============================================== */
+
+/* Trend color classes - with !important to ensure colors show */
+.fever-trend-positive {
+  color: var(--fever-metric-positive) !important;
+}
+
+.fever-trend-negative {
+  color: var(--fever-metric-negative) !important;
+}
+
+.fever-trend-neutral {
+  color: var(--fever-metric-neutral) !important;
+}
+
+/* Component color classes - removed defensive !important */
+.fever-color-primary {
+  color: var(--fever-primary);
+}
+
+.fever-color-success {
+  color: var(--fever-success-text);
+}
+
+.fever-color-warning {
+  color: var(--fever-warning-text);
+}
+
+.fever-color-error {
+  color: var(--fever-error-text);
+}
+
+.fever-color-secondary {
+  color: var(--fever-text-secondary);
+}
+
+.fever-color-tertiary {
+  color: var(--fever-text-tertiary);
+}
+
+.fever-color-white {
+  color: #ffffff;
+}
+
+.fever-color-inverse {
+  color: var(--fever-text-inverse);
+}
+
+/* Icon color overrides - removed !important for better CSS architecture */
+.fever-icon-primary {
+  color: var(--fever-primary);
+  fill: var(--fever-primary);
+}
+
+/* Override for stats icons - force line art styling with highest specificity */
+.stats-icon .fever-icon-primary,
+.stats-icon svg.fever-icon-primary,
+span.stats-icon .fever-icon-primary,
+span.stats-icon svg.fever-icon-primary,
+div.stats-icon .fever-icon-primary,
+div.stats-icon svg.fever-icon-primary,
+.stats-icon svg.lucide.fever-icon-primary,
+span.stats-icon svg.lucide.fever-icon-primary,
+div.stats-icon svg.lucide.fever-icon-primary {
+  color: #dc2626 !important;
+  fill: none !important;
+  stroke: #dc2626 !important;
+  stroke-width: 2 !important;
+}
+
+.fever-icon-success {
+  color: var(--fever-success-text);
+  fill: var(--fever-success-text);
+}
+
+.fever-icon-warning {
+  color: var(--fever-warning-text);
+  fill: var(--fever-warning-text);
+}
+
+.fever-icon-error {
+  color: var(--fever-error-text);
+  fill: var(--fever-error-text);
+}
+
+.fever-icon-secondary {
+  color: var(--fever-text-secondary);
+  fill: var(--fever-text-secondary);
+}
+
+.fever-icon-white {
+  color: #ffffff;
+  fill: #ffffff;
+}
+
+.fever-icon-stroke {
+  stroke: #dc2626;
+  fill: none;
+  stroke-width: 2;
+  color: #dc2626;
+}
+
+.fever-icon-stroke *,
+.fever-component .fever-icon-stroke,
+.fever-component .fever-icon-stroke * {
+  stroke: #dc2626;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ===============================================
+   FILE UPLOAD COMPONENT STYLES
+   =============================================== */
+
+/* Base File Upload styles */
+.fever-file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fever-spacing-4);
+}
+
+/* Hidden file input */
+.fever-file-upload-input {
+  display: none;
+}
+
+/* Drop zone */
+.fever-file-upload-dropzone {
+  border: 2px dashed var(--fever-border);
+  border-radius: var(--fever-radius-lg);
+  background-color: var(--fever-background);
+  padding: var(--fever-spacing-8);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.fever-file-upload-dropzone:hover {
+  border-color: var(--fever-primary);
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-file-upload-dropzone-active {
+  border-color: var(--fever-primary);
+  background-color: var(--fever-primary);
+  background-opacity: 0.05;
+  transform: scale(1.02);
+}
+
+.fever-file-upload-dropzone-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--fever-background-muted);
+}
+
+.fever-file-upload-dropzone-disabled:hover {
+  border-color: var(--fever-border);
+  background-color: var(--fever-background-muted);
+  transform: none;
+}
+
+/* Upload icon */
+.fever-file-upload-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--fever-spacing-4);
+  color: var(--fever-text-tertiary);
+}
+
+.fever-file-upload-dropzone:hover .fever-file-upload-icon {
+  color: var(--fever-primary);
+}
+
+.fever-file-upload-dropzone-active .fever-file-upload-icon {
+  color: var(--fever-primary);
+}
+
+/* Content area */
+.fever-file-upload-content {
+  margin-bottom: var(--fever-spacing-4);
+}
+
+.fever-file-upload-title {
+  font-size: var(--fever-text-lg);
+  font-weight: 600;
+  color: var(--fever-text);
+  margin-bottom: var(--fever-spacing-2);
+}
+
+.fever-file-upload-description {
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text-secondary);
+  margin-bottom: var(--fever-spacing-3);
+}
+
+.fever-file-upload-types,
+.fever-file-upload-size {
+  font-size: var(--fever-text-xs);
+  color: var(--fever-text-tertiary);
+  margin-bottom: var(--fever-spacing-1);
+}
+
+/* Browse button */
+.fever-file-upload-browse-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fever-spacing-2) var(--fever-spacing-4);
+  background-color: var(--fever-primary);
+  color: var(--fever-primary-foreground);
+  border: none;
+  border-radius: var(--fever-radius-md);
+  font-size: var(--fever-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.fever-file-upload-browse-button:hover {
+  background-color: var(--fever-primary-dark);
+  transform: translateY(-1px);
+}
+
+.fever-file-upload-browse-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* File list */
+.fever-file-upload-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fever-spacing-2);
+  padding: var(--fever-spacing-4);
+  background-color: var(--fever-background-subtle);
+  border-radius: var(--fever-radius-md);
+  border: 1px solid var(--fever-border-subtle);
+}
+
+/* File item */
+.fever-file-upload-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--fever-spacing-3);
+  background-color: var(--fever-background);
+  border-radius: var(--fever-radius-md);
+  border: 1px solid var(--fever-border);
+  transition: all 0.2s ease-in-out;
+}
+
+.fever-file-upload-file-item:hover {
+  border-color: var(--fever-border-hover);
+  box-shadow: var(--fever-shadow-sm);
+}
+
+/* File info */
+.fever-file-upload-file-info {
+  display: flex;
+  align-items: center;
+  gap: var(--fever-spacing-3);
+  flex: 1;
+  min-width: 0;
+}
+
+.fever-file-upload-file-icon {
+  font-size: var(--fever-text-xl);
+  flex-shrink: 0;
+}
+
+.fever-file-upload-file-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.fever-file-upload-file-name {
+  font-size: var(--fever-text-sm);
+  font-weight: 500;
+  color: var(--fever-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fever-file-upload-file-size {
+  font-size: var(--fever-text-xs);
+  color: var(--fever-text-secondary);
+}
+
+/* File actions */
+.fever-file-upload-file-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--fever-spacing-2);
+  flex-shrink: 0;
+}
+
+/* Progress bar */
+.fever-file-upload-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--fever-spacing-2);
+}
+
+.fever-file-upload-progress-bar {
+  width: 80px;
+  height: 8px;
+  background-color: var(--fever-background-muted);
+  border-radius: var(--fever-radius-full);
+  overflow: hidden;
+}
+
+.fever-file-upload-progress-fill {
+  height: 100%;
+  background-color: var(--fever-primary);
+  transition: width 0.3s ease-out;
+  border-radius: var(--fever-radius-full);
+}
+
+.fever-file-upload-progress-text {
+  font-size: var(--fever-text-xs);
+  color: var(--fever-text-secondary);
+  min-width: 30px;
+}
+
+/* Status indicators */
+.fever-file-upload-status {
+  font-size: var(--fever-text-sm);
+  font-weight: 600;
+}
+
+/* Remove button */
+.fever-file-upload-remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background-color: transparent;
+  color: var(--fever-text-tertiary);
+  border-radius: var(--fever-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-size: var(--fever-text-sm);
+}
+
+.fever-file-upload-remove-button:hover {
+  background-color: var(--fever-error);
+  color: var(--fever-primary-foreground);
+}
+
+/* Size variants */
+.fever-file-upload-sm .fever-file-upload-dropzone {
+  padding: var(--fever-spacing-6);
+}
+
+.fever-file-upload-sm .fever-file-upload-title {
+  font-size: var(--fever-text-base);
+}
+
+.fever-file-upload-sm .fever-file-upload-description {
+  font-size: var(--fever-text-xs);
+}
+
+.fever-file-upload-lg .fever-file-upload-dropzone {
+  padding: var(--fever-spacing-12);
+}
+
+.fever-file-upload-lg .fever-file-upload-title {
+  font-size: var(--fever-text-xl);
+}
+
+.fever-file-upload-lg .fever-file-upload-description {
+  font-size: var(--fever-text-base);
+}
+
+/* Variant styles */
+.fever-file-upload-compact .fever-file-upload-dropzone {
+  padding: var(--fever-spacing-4);
+  flex-direction: row;
+  text-align: left;
+  align-items: center;
+  gap: var(--fever-spacing-4);
+}
+
+.fever-file-upload-compact .fever-file-upload-icon {
+  margin-bottom: 0;
+  margin-right: var(--fever-spacing-2);
+}
+
+.fever-file-upload-compact .fever-file-upload-content {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.fever-file-upload-minimal .fever-file-upload-dropzone {
+  border-style: solid;
+  border-width: 1px;
+  background-color: transparent;
+}
+
+.fever-file-upload-minimal .fever-file-upload-dropzone:hover {
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-metric-card-description {
+  font-size: var(--fever-text-xs);
+  color: var(--fever-text-secondary);
+  line-height: 1.4;
+}
+
+/* Size-specific adjustments */
+.fever-metric-card-sm .fever-metric-card-title {
+  font-size: var(--fever-text-xs);
+}
+
+.fever-metric-card-sm .fever-metric-card-value {
+  font-size: var(--fever-text-xl);
+}
+
+.fever-metric-card-sm .fever-metric-card-change,
+.fever-metric-card-sm .fever-metric-card-description {
+  font-size: var(--fever-text-xs);
+}
+
+.fever-metric-card-sm .fever-metric-card-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.fever-metric-card-lg .fever-metric-card-title {
+  font-size: var(--fever-text-base);
+}
+
+.fever-metric-card-lg .fever-metric-card-value {
+  font-size: var(--fever-text-3xl);
+}
+
+.fever-metric-card-lg .fever-metric-card-change {
+  font-size: var(--fever-text-base);
+}
+
+.fever-metric-card-lg .fever-metric-card-description {
+  font-size: var(--fever-text-sm);
+}
+
+.fever-metric-card-lg .fever-metric-card-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ========================================
+   Modal Component
+   ======================================== */
+
+/* Modal Overlay - high specificity instead of !important */
+body .fever-modal-overlay.fever-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fever-spacing-4);
+  animation: fever-modal-overlay-enter 0.2s ease-out;
+}
+
+@keyframes fever-modal-overlay-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal Container */
+.fever-modal {
+  background-color: var(--fever-background);
+  border-radius: var(--fever-radius-lg);
+  box-shadow: var(--fever-shadow-xl);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  position: relative;
+  animation: fever-modal-enter 0.2s ease-out;
+  outline: none;
+}
+
+@keyframes fever-modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Modal Content */
+body .fever-modal-content.fever-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Modal Header */
+body .fever-modal-header.fever-modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fever-spacing-3);
+  padding: var(--fever-spacing-6);
+  border-bottom: 1px solid var(--fever-border);
+}
+
+.fever-modal-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fever-modal-icon-svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.fever-modal-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.fever-modal-title {
+  font-size: var(--fever-text-lg);
+  font-weight: var(--fever-font-semibold);
+  color: var(--fever-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.fever-modal-description {
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text-secondary);
+  margin: 0.25rem 0 0 0;
+  line-height: 1.4;
+}
+
+.fever-modal-close {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--fever-radius-md);
+  border: none;
+  background-color: transparent;
+  color: var(--fever-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.fever-modal-close:hover {
+  background-color: var(--fever-accent-selected);
+  color: var(--fever-text-primary);
+  transform: scale(1.05);
+}
+
+.fever-modal-close:focus {
+  outline: 2px solid var(--fever-primary);
+  outline-offset: 2px;
+  background-color: var(--fever-accent-selected);
+  color: var(--fever-text-primary);
+}
+
+.fever-modal-close-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Modal Body */
+.fever-modal-body {
+  padding: 0 var(--fever-spacing-6) var(--fever-spacing-6) var(--fever-spacing-6);
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text-secondary);
+  line-height: 1.5;
+}
+
+/* Modal Footer */
+.fever-modal-footer {
+  display: flex;
+  gap: var(--fever-spacing-3);
+  justify-content: flex-end;
+  padding: var(--fever-spacing-4) var(--fever-spacing-6) var(--fever-spacing-6) var(--fever-spacing-6);
+  border-top: 1px solid var(--fever-border);
+  margin-top: auto;
+}
+
+/* Modal Buttons */
+.fever-modal-button {
+  padding: var(--fever-spacing-2) var(--fever-spacing-4);
+  border-radius: var(--fever-radius-md);
+  font-size: var(--fever-text-sm);
+  font-weight: var(--fever-font-medium);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.fever-modal-button:focus {
+  outline: 2px solid var(--fever-primary);
+  outline-offset: 2px;
+}
+
+.fever-modal-button-secondary {
+  background-color: transparent;
+  border-color: var(--fever-border);
+  color: var(--fever-text);
+}
+
+.fever-modal-button-secondary:hover {
+  background-color: var(--fever-background-subtle);
+  border-color: var(--fever-primary);
+  color: var(--fever-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fever-modal-button-primary {
+  background-color: var(--fever-primary);
+  color: var(--fever-background);
+}
+
+.fever-modal-button-primary:hover {
+  background-color: var(--fever-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+.fever-modal-button-destructive {
+  background-color: var(--fever-error-text);
+  color: var(--fever-background);
+}
+
+.fever-modal-button-destructive:hover {
+  background-color: var(--fever-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
+}
+
+/* Button Active/Pressed States */
+.fever-modal-button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.fever-modal-button-secondary:active {
+  background-color: var(--fever-background-muted);
+}
+
+.fever-modal-button-primary:active {
+  background-color: var(--fever-primary-dark);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fever-modal-button-destructive:active {
+  background-color: var(--fever-primary-dark);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Close button active state */
+.fever-modal-close:active {
+  transform: scale(0.95);
+}
+
+/* Modal Variants */
+.fever-modal-confirmation .fever-modal-icon {
+  background-color: var(--fever-error);
+}
+
+.fever-modal-confirmation .fever-modal-icon-svg {
+  color: var(--fever-error-text);
+}
+
+.fever-modal-success .fever-modal-icon {
+  background-color: var(--fever-success);
+}
+
+.fever-modal-success .fever-modal-icon-svg {
+  color: var(--fever-success-text);
+}
+
+.fever-modal-warning .fever-modal-icon {
+  background-color: var(--fever-warning);
+}
+
+.fever-modal-warning .fever-modal-icon-svg {
+  color: var(--fever-warning-text);
+}
+
+.fever-modal-error .fever-modal-icon {
+  background-color: var(--fever-error);
+}
+
+.fever-modal-error .fever-modal-icon-svg {
+  color: var(--fever-error-text);
+}
+
+.fever-modal-default .fever-modal-icon {
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-modal-default .fever-modal-icon-svg {
+  color: var(--fever-primary);
+}
+
+/* Modal Sizes */
+.fever-modal-sm {
+  width: 100%;
+  max-width: 20rem;
+}
+
+.fever-modal-default-size {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.fever-modal-lg {
+  width: 100%;
+  max-width: 36rem;
+}
+
+.fever-modal-xl {
+  width: 100%;
+  max-width: 48rem;
+}
+
+/* ===============================================
+   HOMEPAGE UTILITY EXTENSIONS
+   Missing CSS utilities identified in homepage analysis
+   =============================================== */
+
+/* Glassmorphic Effect */
+.fever-glassmorphic,
+.glassmorphic {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glassmorphic {
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+/* Gradient Text Effect */
+.fever-gradient-text {
+  background: linear-gradient(135deg, var(--fever-primary), var(--fever-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated Gradient Text Effect */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #ef4444 50%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Terminal Styling */
+.fever-terminal,
+.terminal-demo {
+  background-color: #0a0a0a;
+  border: 1px solid #262626;
+  border-radius: var(--fever-radius-lg);
+  padding: var(--fever-spacing-6);
+  font-family: 'JetBrains Mono', 'Monaco', 'Consolas', monospace;
+  color: #00ff00;
+}
+
+.fever-terminal-text,
+.terminal-line {
+  font-family: 'JetBrains Mono', 'Monaco', 'Consolas', monospace;
+  font-size: var(--fever-text-sm);
+  line-height: 1.6;
+  color: #00ff00;
+}
+
+/* Terminal typing animation - Exact original implementation */
+@keyframes typeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.terminal-line {
+  opacity: 0;
+  animation: typeIn 0.5s forwards;
+}
+
+.terminal-line:nth-child(1) {
+  animation-delay: 0.5s;
+}
+.terminal-line:nth-child(2) {
+  animation-delay: 1s;
+}
+.terminal-line:nth-child(3) {
+  animation-delay: 1.5s;
+}
+.terminal-line:nth-child(4) {
+  animation-delay: 2s;
+}
+.terminal-line:nth-child(5) {
+  animation-delay: 2.5s;
+}
+
+/* Glow Effects */
+.fever-glow-primary,
+.red-glow {
+  box-shadow: 0 0 50px rgba(239, 68, 68, 0.3);
+}
+
+.fever-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Pulse Animation */
+.fever-pulse-slow,
+.pulse-slow {
+  animation: fever-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fever-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Feature Card Styling */
+.fever-feature-card,
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--fever-border);
+  border-radius: var(--fever-radius-lg);
+  padding: var(--fever-spacing-6);
+  background-color: var(--fever-background);
+  transition: all 0.3s ease;
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ef4444, transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.feature-card:hover::before {
+  transform: translateX(100%);
+}
+
+.fever-feature-card:hover,
+.feature-card:hover {
+  border-color: var(--fever-primary);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Typography Extensions */
+.fever-text-gradient {
+  background: linear-gradient(135deg, var(--fever-primary), var(--fever-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Layout Helpers */
+.fever-section-spacing {
+  padding: var(--fever-spacing-16) 0;
+}
+
+.fever-hero-spacing {
+  padding: var(--fever-spacing-20) 0;
+}
+
+/* Animation Utilities */
+.fever-animate-in {
+  animation: fever-fade-in-up 0.6s ease-out forwards;
+}
+
+@keyframes fever-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover Transforms */
+.fever-hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fever-hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Additional Design Token Extensions */
+:root {
+  /* Glassmorphic colors */
+  --fever-glassmorphic: rgba(255, 255, 255, 0.1);
+  --fever-glassmorphic-border: rgba(255, 255, 255, 0.1);
+
+  /* Terminal colors */
+  --fever-terminal-bg: #0a0a0a;
+  --fever-terminal-border: #262626;
+  --fever-terminal-text: #00ff00;
+
+  /* Extended spacing for large sections */
+  --fever-spacing-12: 3rem;
+  --fever-spacing-16: 4rem;
+  --fever-spacing-20: 5rem;
+  --fever-spacing-24: 6rem;
+}
+/* ===============================================
+   APP-SPECIFIC UTILITIES (from app/globals.css)
+   =============================================== */
+
+/* Animated Grid Background */
+.bg-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(
+      rgba(239, 68, 68, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(239, 68, 68, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  animation: gridMove 20s linear infinite;
+}
+
+/* Animation Delays */
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
+
+.animation-delay-700 {
+  animation-delay: 700ms;
+}
+
+/* Feature Grid Animations */
+.feature-grid-item {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.feature-grid-item:nth-child(1) {
+  animation-delay: 0ms;
+  animation-name: slideInLeft;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-grid-item:nth-child(2) {
+  animation-delay: 150ms;
+  animation-name: fadeInUp;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-grid-item:nth-child(3) {
+  animation-delay: 300ms;
+  animation-name: slideInRight;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-grid-item:nth-child(4) {
+  animation-delay: 450ms;
+  animation-name: slideInLeft;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-grid-item:nth-child(5) {
+  animation-delay: 600ms;
+  animation-name: fadeInUp;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-grid-item:nth-child(6) {
+  animation-delay: 750ms;
+  animation-name: slideInRight;
+  animation-duration: 0.8s;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.feature-grid-item:hover {
+  animation: none;
+}
+
+/* Stats Icon Overrides */
+.stats-icon-override,
+.stats-icon .stats-icon-override,
+span.stats-icon .stats-icon-override,
+.fever-component .stats-icon .stats-icon-override {
+  stroke: #dc2626 !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  color: #dc2626 !important;
+}
+
+.stats-icon-override *,
+.stats-icon .stats-icon-override *,
+span.stats-icon .stats-icon-override *,
+.fever-component .stats-icon .stats-icon-override * {
+  stroke: #dc2626 !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  color: #dc2626 !important;
+}
+
+.stats-icon svg,
+.fever-component .stats-icon svg,
+span.stats-icon svg {
+  stroke: #dc2626 !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  color: #dc2626 !important;
+}
+
+/* Mobile Utilities */
+.mobile-hidden {
+  @media (max-width: 767px) {
+    display: none !important;
+  }
+}
+
+.mobile-only {
+  @media (min-width: 768px) {
+    display: none !important;
+  }
+}
+
+.mobile-scroll-padding {
+  scroll-padding-top: 6rem;
+}
+
+.mobile-safe-area {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-px-safe {
+  @media (max-width: 640px) {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+.mobile-text-balance {
+  @media (max-width: 640px) {
+    text-wrap: balance;
+  }
+}
+
+.mobile-line-height {
+  @media (max-width: 640px) {
+    line-height: 1.6;
+  }
+}
+
+.mobile-friendly {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.mobile-friendly:focus {
+  outline: 2px solid rgb(239 68 68 / 0.5);
+  outline-offset: 2px;
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scroll-smooth {
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ScrollArea Component Styles */
+.scroll-area {
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md);
+}
+
+/* Custom Scrollbar Styling */
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--background-secondary);
+}
+
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.scroll-area::-webkit-scrollbar-corner {
+  background: var(--background-secondary);
+}
+
+/* Firefox */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) var(--background-secondary);
+}
+
+/* Hover-only scrollbars */
+.scrollbar-hover::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.scrollbar-hover:hover::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scrollbar-hover {
+  scrollbar-width: none;
+}
+
+.scrollbar-hover:hover {
+  scrollbar-width: thin;
+}
+
+/* Always visible scrollbars */
+.scrollbar-visible::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scrollbar-visible {
+  scrollbar-width: thin;
+}
+
+/* ========================================
+   DRAWER COMPONENT STYLES
+   ======================================== */
+
+/* Drawer Overlay */
+.fever-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.5);
+  animation: fever-modal-overlay-enter 0.2s ease-out;
+}
+
+/* Drawer Base */
+.fever-drawer {
+  position: fixed;
+  background-color: var(--fever-background);
+  box-shadow: var(--fever-shadow-xl);
+  display: flex;
+  flex-direction: column;
+  z-index: 10000;
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Direction variants */
+.fever-drawer-right {
+  top: 0;
+  right: 0;
+  height: 100%;
+  border-left: 1px solid var(--fever-border);
+  animation: fever-drawer-slide-in-right 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.fever-drawer-left {
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-right: 1px solid var(--fever-border);
+  animation: fever-drawer-slide-in-left 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.fever-drawer-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--fever-border);
+  animation: fever-drawer-slide-in-top 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.fever-drawer-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--fever-border);
+  animation: fever-drawer-slide-in-bottom 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Size variants for horizontal drawers */
+.fever-drawer-right.fever-drawer-sm,
+.fever-drawer-left.fever-drawer-sm {
+  width: 300px;
+}
+
+.fever-drawer-right.fever-drawer-default,
+.fever-drawer-left.fever-drawer-default {
+  width: 400px;
+  max-width: 90vw;
+}
+
+.fever-drawer-right.fever-drawer-lg,
+.fever-drawer-left.fever-drawer-lg {
+  width: 600px;
+  max-width: 90vw;
+}
+
+.fever-drawer-right.fever-drawer-xl,
+.fever-drawer-left.fever-drawer-xl {
+  width: 800px;
+  max-width: 90vw;
+}
+
+.fever-drawer-right.fever-drawer-full,
+.fever-drawer-left.fever-drawer-full {
+  width: 100vw;
+}
+
+/* Size variants for vertical drawers */
+.fever-drawer-top.fever-drawer-sm,
+.fever-drawer-bottom.fever-drawer-sm {
+  height: 200px;
+}
+
+.fever-drawer-top.fever-drawer-default,
+.fever-drawer-bottom.fever-drawer-default {
+  height: 300px;
+  max-height: 90vh;
+}
+
+.fever-drawer-top.fever-drawer-lg,
+.fever-drawer-bottom.fever-drawer-lg {
+  height: 500px;
+  max-height: 90vh;
+}
+
+.fever-drawer-top.fever-drawer-xl,
+.fever-drawer-bottom.fever-drawer-xl {
+  height: 700px;
+  max-height: 90vh;
+}
+
+.fever-drawer-top.fever-drawer-full,
+.fever-drawer-bottom.fever-drawer-full {
+  height: 100vh;
+}
+
+/* Drawer Content */
+.fever-drawer-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* Drawer Header */
+.fever-drawer-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fever-spacing-2);
+  padding: var(--fever-spacing-6);
+  border-bottom: 1px solid var(--fever-border);
+  background-color: var(--fever-background);
+  flex-shrink: 0;
+}
+
+/* Drawer Title */
+.fever-drawer-title {
+  font-size: var(--fever-text-xl);
+  font-weight: var(--fever-font-semibold);
+  color: var(--fever-text);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Drawer Description */
+.fever-drawer-description {
+  font-size: var(--fever-text-sm);
+  color: var(--fever-text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Drawer Close Button */
+.fever-drawer-close {
+  position: absolute;
+  top: var(--fever-spacing-4);
+  right: var(--fever-spacing-4);
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--fever-radius-md);
+  border: none;
+  background-color: transparent;
+  color: var(--fever-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  z-index: 10;
+}
+
+.fever-drawer-close:hover {
+  background-color: var(--fever-accent-selected);
+  color: var(--fever-text-primary);
+  transform: scale(1.05);
+}
+
+.fever-drawer-close:focus {
+  outline: 2px solid var(--fever-primary);
+  outline-offset: 2px;
+  background-color: var(--fever-accent-selected);
+  color: var(--fever-text-primary);
+}
+
+.fever-drawer-close:active {
+  transform: scale(0.95);
+}
+
+/* Drawer Animations */
+@keyframes fever-drawer-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fever-drawer-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fever-drawer-slide-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fever-drawer-slide-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Documentation Styles */
+@media (max-width: 1024px) {
+  .docs-content {
+    padding: 0 1.5rem;
+  }
+  
+  .docs-section {
+    padding: 0 1rem;
+    margin-bottom: 3rem;
+  }
+  
+  .docs-text {
+    line-height: 1.7;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .docs-code-block {
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border-radius: 0.75rem;
+  }
+  
+  .docs-feature-list {
+    padding-left: 0;
+    margin: 1rem 0;
+  }
+  
+  .docs-feature-list li {
+    margin-bottom: 0.75rem;
+    padding-left: 1rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .docs-content {
+    padding: 0 2rem;
+  }
+  
+  .docs-section {
+    padding: 0 1.5rem;
+    margin-bottom: 4rem;
+  }
+  
+  .docs-text {
+    line-height: 1.8;
+    font-size: 1.1rem;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes typeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Touch-friendly hover states for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+  
+  .hover\:shadow-xl:hover {
+    box-shadow: none;
+  }
+}
+
+/* Performance optimizations for mobile */
+@media (max-width: 768px) {
+  .animate-fade-in,
+  .animate-slide-up {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000;
+    perspective: 1000;
+  }
+  
+  .overflow-auto,
+  .overflow-x-auto,
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========================================
+   DROPDOWN COMPONENT STYLES
+   ======================================== */
+
+.fever-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.fever-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Dropdown Content */
+.fever-dropdown-content {
+  position: absolute;
+  z-index: 50;
+  min-width: 12rem;
+  overflow: hidden;
+  border-radius: var(--fever-radius-md);
+  border: 1px solid var(--fever-border);
+  background-color: var(--fever-background);
+  padding: var(--fever-spacing-1);
+  box-shadow: var(--fever-shadow-lg);
+  margin-top: var(--fever-spacing-2);
+  animation: fadeInDropdown 0.15s ease-out;
+}
+
+@keyframes fadeInDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown Content Alignment */
+.fever-dropdown-align-start {
+  left: 0;
+}
+
+.fever-dropdown-align-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fever-dropdown-align-end {
+  right: 0;
+}
+
+/* Dropdown Content Sizes */
+.fever-dropdown-sm {
+  min-width: 8rem;
+}
+
+.fever-dropdown-default {
+  min-width: 12rem;
+}
+
+.fever-dropdown-lg {
+  min-width: 16rem;
+}
+
+/* Dropdown Item */
+.fever-dropdown-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  border-radius: var(--fever-radius-sm);
+  padding: var(--fever-spacing-2) var(--fever-spacing-3);
+  font-size: var(--fever-text-sm);
+  outline: none;
+  transition: all 0.15s ease;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.fever-dropdown-item-default {
+  color: var(--fever-text);
+}
+
+.fever-dropdown-item-default:hover:not(:disabled) {
+  background-color: var(--fever-background-subtle);
+  color: var(--fever-text);
+}
+
+.fever-dropdown-item-default:focus-visible {
+  background-color: var(--fever-background-subtle);
+  outline: 2px solid var(--fever-primary);
+  outline-offset: -2px;
+}
+
+.fever-dropdown-item-destructive {
+  color: var(--fever-error-strong);
+}
+
+.fever-dropdown-item-destructive:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--fever-error-strong);
+}
+
+.fever-dropdown-item-destructive:focus-visible {
+  background-color: rgba(239, 68, 68, 0.1);
+  outline: 2px solid var(--fever-error-strong);
+  outline-offset: -2px;
+}
+
+/* Dropdown Label */
+.fever-dropdown-label {
+  padding: var(--fever-spacing-2) var(--fever-spacing-3);
+  font-size: var(--fever-text-xs);
+  font-weight: 600;
+  color: var(--fever-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Dropdown Separator */
+.fever-dropdown-separator {
+  height: 1px;
+  margin: var(--fever-spacing-1) 0;
+  background-color: var(--fever-border);
+}
+
+/* ============================================================
+   SELECT COMPONENT STYLES
+   ============================================================ */
+
+/* Select Wrapper */
+.fever-select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* Select Trigger */
+.fever-select-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fever-spacing-2);
+  width: 100%;
+  cursor: pointer;
+  border-radius: var(--fever-radius-md);
+  border: 1px solid var(--fever-border);
+  background-color: var(--fever-background);
+  padding: var(--fever-spacing-2) var(--fever-spacing-3);
+  font-size: var(--fever-text-sm);
+  font-weight: 500;
+  color: var(--fever-text);
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.fever-select-trigger:hover:not(:disabled) {
+  border-color: var(--fever-primary);
+  background-color: var(--fever-background-subtle);
+}
+
+.fever-select-trigger:focus-visible {
+  border-color: var(--fever-primary);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.fever-select-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fever-select-trigger[aria-expanded="true"] .fever-select-icon {
+  transform: rotate(180deg);
+}
+
+/* Select Trigger Sizes */
+.fever-select-trigger-sm {
+  padding: var(--fever-spacing-1) var(--fever-spacing-2);
+  font-size: var(--fever-text-xs);
+}
+
+.fever-select-trigger-default {
+  padding: var(--fever-spacing-2) var(--fever-spacing-3);
+  font-size: var(--fever-text-sm);
+}
+
+.fever-select-trigger-lg {
+  padding: var(--fever-spacing-3) var(--fever-spacing-4);
+  font-size: var(--fever-text-base);
+}
+
+/* Select Icon (Chevron) */
+.fever-select-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--fever-text-secondary);
+  transition: transform 0.2s ease;
+}
+
+/* Select Value */
+.fever-select-value {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fever-select-value:empty::before {
+  content: attr(placeholder);
+  color: var(--fever-text-secondary);
+}
+
+/* Select Content (Dropdown Panel) */
+.fever-select-content {
+  position: absolute;
+  z-index: 50;
+  min-width: 100%;
+  overflow: hidden;
+  overflow-y: auto;
+  max-height: 300px;
+  border-radius: var(--fever-radius-md);
+  border: 1px solid var(--fever-border);
+  background-color: var(--fever-background);
+  padding: var(--fever-spacing-1);
+  box-shadow: var(--fever-shadow-lg);
+  margin-top: var(--fever-spacing-2);
+  animation: fadeInSelect 0.15s ease-out;
+}
+
+@keyframes fadeInSelect {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Select Content Alignment */
+.fever-select-align-start {
+  left: 0;
+}
+
+.fever-select-align-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fever-select-align-end {
+  right: 0;
+}
+
+/* Select Content Sizes */
+.fever-select-sm {
+  min-width: 8rem;
+}
+
+.fever-select-default {
+  min-width: 12rem;
+}
+
+.fever-select-lg {
+  min-width: 16rem;
+}
+
+/* Select Item */
+.fever-select-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  border-radius: var(--fever-radius-sm);
+  padding: var(--fever-spacing-2) var(--fever-spacing-3);
+  font-size: var(--fever-text-sm);
+  outline: none;
+  transition: all 0.15s ease;
+  border: none;
+  background: transparent;
+  text-align: left;
+  gap: var(--fever-spacing-2);
+}
+
+.fever-select-item-default {
+  color: var(--fever-text);
+}
+
+.fever-select-item-default:hover:not(:disabled) {
+  background-color: var(--fever-background-subtle);
+  color: var(--fever-text);
+}
+
+.fever-select-item-default:focus-visible {
+  background-color: var(--fever-background-subtle);
+  outline: 2px solid var(--fever-primary);
+  outline-offset: -2px;
+}
+
+.fever-select-item-selected {
+  background-color: rgba(239, 68, 68, 0.05);
+  color: var(--fever-primary);
+  font-weight: 600;
+}
+
+.fever-select-item-selected:hover:not(:disabled) {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Select Checkmark Icon */
+.fever-select-checkmark {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--fever-primary);
+}
+
+/* Gray Card Variant Styles */
+.fever-component.rounded-3xl:has(.fever-card-gray-title) .fever-card-title,
+.fever-card-gray-title {
+  color: var(--fever-gray-text) !important;
+  font-weight: var(--fever-font-bold) !important;
+}
+
+.fever-card-gray-description {
+  color: var(--fever-gray-content) !important;
+}

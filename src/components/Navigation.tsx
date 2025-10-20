@@ -1,0 +1,90 @@
+import React from 'react'
+import { cn } from '../utils/cn'
+
+export interface NavigationItem {
+  name: string
+  href: string
+  icon?: React.ComponentType<{ className?: string }>
+  isActive?: boolean
+}
+
+export interface NavigationProps {
+  items: NavigationItem[]
+  variant?: 'default' | 'pills' | 'underline'
+  size?: 'sm' | 'md' | 'lg'
+  className?: string
+  itemClassName?: string
+  onItemClick?: (item: NavigationItem, e: React.MouseEvent<HTMLAnchorElement>) => void
+}
+
+export const Navigation: React.FC<NavigationProps> = ({
+  items,
+  variant = 'default',
+  size = 'md',
+  className,
+  itemClassName,
+  onItemClick,
+}) => {
+  const sizeClasses = {
+    sm: 'text-xs px-2 py-1.5',
+    md: 'text-sm px-3 py-2',
+    lg: 'text-base px-4 py-3',
+  }
+
+  const variantClasses = {
+    default: {
+      active: 'bg-red-500/20 text-red-400 border-r-2 border-red-500',
+      inactive: 'text-gray-400 hover:text-white hover:bg-zinc-800',
+    },
+    pills: {
+      active: 'bg-red-500 text-white shadow-sm',
+      inactive: 'text-gray-700 hover:text-black hover:bg-gray-100',
+    },
+    underline: {
+      active: 'border-b-2 border-red-500 font-semibold text-red-400',
+      inactive: 'text-gray-400 hover:text-white border-b-2 border-transparent',
+    },
+  }
+
+  const baseClasses = 'flex items-center space-x-2 font-medium rounded-md transition-colors'
+  const containerClasses = {
+    default: 'flex space-x-8',
+    pills: 'flex space-x-2',
+    underline: 'flex space-x-6 border-b border-border',
+  }
+
+  return (
+    <nav className={cn(containerClasses[variant], className)} aria-label="Navigation">
+      {items.map((item) => {
+        const Icon = item.icon
+        const isActive = item.isActive || false
+
+        return (
+          <a
+            key={item.name}
+            href={item.href}
+            onClick={(e) => {
+              if (onItemClick) {
+                e.preventDefault()
+                onItemClick(item, e)
+              }
+            }}
+            className={cn(
+              baseClasses,
+              sizeClasses[size],
+              isActive
+                ? variantClasses[variant].active
+                : variantClasses[variant].inactive,
+              itemClassName
+            )}
+          >
+            {Icon && <Icon className="h-4 w-4" />}
+            <span>{item.name}</span>
+          </a>
+        )
+      })}
+    </nav>
+  )
+}
+
+Navigation.displayName = 'Navigation'

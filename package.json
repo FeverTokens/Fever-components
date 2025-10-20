@@ -1,0 +1,79 @@
+{
+  "name": "@fever/components",
+  "version": "1.0.0",
+  "description": "Fever Design System Component Library - Self-contained React components with Fever design tokens",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "require": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./styles": "./src/styles/base.css",
+    "./tokens": "./src/tokens/index.ts"
+  },
+  "files": [
+    "src/",
+    "docs/",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "echo 'No build step needed - direct TypeScript imports'",
+    "test": "echo 'Tests not implemented yet'",
+    "typecheck": "tsc --noEmit",
+    "dev": "echo 'Import directly in your project'",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "fever",
+    "ui",
+    "typescript",
+    "aeonik-pro"
+  ],
+  "author": "Fever Team",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "lucide-react": "^0.263.1",
+    "storybook-dark-mode": "^4.0.2"
+  },
+  "devDependencies": {
+    "@storybook/addon-essentials": "^8.6.14",
+    "@storybook/addon-interactions": "^8.6.14",
+    "@storybook/addon-links": "^8.6.14",
+    "@storybook/blocks": "^8.6.14",
+    "@storybook/react": "^8.6.14",
+    "@storybook/react-vite": "^8.6.14",
+    "@storybook/test": "^8.6.14",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "storybook": "^8.6.14",
+    "typescript": "^5.0.0",
+    "vite": "^7.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FeverTokens/Fever-components.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FeverTokens/Fever-components/issues"
+  },
+  "homepage": "https://github.com/FeverTokens/Fever-components#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

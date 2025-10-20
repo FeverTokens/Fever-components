@@ -1,0 +1,41 @@
+/* Import the fever components design system CSS */
+@import "../src/styles/base.css";
+
+/* Additional styles specific to component testing */
+.surface-elevated {
+  background-color: var(--background-default);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.bg-accent-selected {
+  background-color: var(--accent-selected);
+}
+
+.text-accent {
+  color: var(--accent-default);
+}
+
+.bg-success {
+  background-color: var(--background-success);
+}
+
+.text-success {
+  color: var(--text-success);
+}
+
+.bg-warning {
+  background-color: var(--background-warning);
+}
+
+.text-warning {
+  color: var(--text-warning);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-default {
+  color: var(--text-default);
+}
