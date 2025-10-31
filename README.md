@@ -53,7 +53,7 @@ function App() {
 
 ## 🎯 Key Features
 
-- ✅ **32 Production-Ready Components** - Foundation, Layout, and Advanced
+- ✅ **34 Production-Ready Components** - Foundation, Layout, and Advanced
 - ✅ **Zero Build Step** - Direct TypeScript imports
 - ✅ **Full TypeScript Support** - Complete type definitions
 - ✅ **Accessible** - WCAG compliant with ARIA support
@@ -64,7 +64,7 @@ function App() {
 
 ---
 
-## 📚 Available Components (32 Total)
+## 📚 Available Components (34 Total)
 
 ### Foundation Components (7)
 - **Button** - Multiple variants (primary, secondary, ghost, destructive, outline, light)
@@ -84,7 +84,7 @@ function App() {
 - **Navigation** - Navigation menus
 - **ScrollArea** - Custom scrollable areas
 
-### Advanced Components (18)
+### Advanced Components (20)
 - **Modal** - Dialog boxes with variants
 - **Dialog** - Advanced dialog with sub-components (Trigger, Content, Header, etc.)
 - **Drawer** - Side panels with animations
@@ -100,6 +100,8 @@ function App() {
 - **Select** - Custom select dropdown
 - **Toast** - Toast notifications with provider
 - **PasswordStrength** - Password strength indicator
+- **Stepper** - Multi-step progress indicator with horizontal/vertical layouts
+- **EmptyState** - Reusable empty state pattern with customizable variants
 - **Icons** - Lucide React icon components
 - **ThemeProvider** - Theme context provider
 - **ThemeToggle** - Dark/light mode toggle
@@ -584,13 +586,13 @@ test('renders button', () => {
 
 ## 📊 Component Status
 
-All 32 components are **production-ready** and fully documented.
+All 34 components are **production-ready** and fully documented.
 
 | Category | Components | Status |
 |----------|-----------|--------|
 | Foundation | 7 components | ✅ Complete |
 | Layout | 7 components | ✅ Complete |
-| Advanced | 18 components | ✅ Complete |
+| Advanced | 20 components | ✅ Complete |
 
 ---
 

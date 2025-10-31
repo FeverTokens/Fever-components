@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { CheckIcon, ClipboardDocumentIcon } from '@heroicons/react/24/solid';
+import { Check, Clipboard } from 'lucide-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Button } from './Button';
 
@@ -308,12 +308,12 @@ export function CodeBlock({
           >
             {copied ? (
               <>
-                <CheckIcon className="h-3.5 w-3.5" />
+                <Check className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Copied!</span>
               </>
             ) : (
               <>
-                <ClipboardDocumentIcon className="h-3.5 w-3.5" />
+                <Clipboard className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Copy</span>
               </>
             )}
