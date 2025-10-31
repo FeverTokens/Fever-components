@@ -102,6 +102,10 @@ export {
   DrawerClose
 } from './components/Drawer';
 export type { DrawerProps, DrawerContentProps, DrawerHeaderProps, DrawerTitleProps, DrawerDescriptionProps, DrawerCloseProps } from './components/Drawer';
+export { Stepper } from './components/Stepper';
+export type { StepperProps, Step } from './components/Stepper';
+export { EmptyState } from './components/EmptyState';
+export type { EmptyStateProps } from './components/EmptyState';
 
 // Theme Components
 export { ThemeProvider, useTheme } from './components/ThemeProvider';
@@ -120,11 +124,11 @@ export const metadata = {
   version: '1.0.0',
   description: 'Self-contained React component library with Fever design tokens',
   author: 'Fever Team',
-  components: 12,
+  components: 34,
   designSystem: 'Fever Design System',
   tokens: 'Internal CSS custom properties',
   fonts: 'EXO',
   colors: 'Fever Red (#ef4444), Success Green, Warning Orange',
   features: ['TypeScript', 'Accessibility', 'Self-contained', 'Tree-shakeable'],
-  dependencies: ['class-variance-authority', 'clsx', '@heroicons/react'],
+  dependencies: ['class-variance-authority', 'clsx', 'lucide-react'],
 } as const;

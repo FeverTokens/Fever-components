@@ -1,13 +1,7 @@
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MetricCard } from './MetricCard';
-import { TrendingUp, Users, AlertTriangle } from './Icons';
-import { ArrowTrendingDownIcon, CurrencyDollarIcon, ChartBarIcon } from '@heroicons/react/24/outline';
-
-// Rename for consistency with Icons
-const TrendingDown = ArrowTrendingDownIcon;
-const DollarSign = CurrencyDollarIcon;
-const Activity = ChartBarIcon;
+import { TrendingUp, TrendingDown, Users, AlertTriangle, DollarSign, Activity } from './Icons';
 
 const meta = {
   title: 'Components/MetricCard',

@@ -1,7 +1,9 @@
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from './Collapsible';
-import { ChevronDownIcon } from '@heroicons/react/24/outline';
+import { ChevronDown } from 'lucide-react';
+
+const ChevronDownIcon = ChevronDown;
 
 const meta: Meta<typeof Collapsible> = {
   title: 'Components/Collapsible',

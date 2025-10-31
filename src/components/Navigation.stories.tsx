@@ -1,11 +1,7 @@
 import React from 'react';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Navigation, NavigationItem } from './Navigation';
-import { Home, Settings, Users, FileText } from './Icons';
-import { ChartBarIcon } from '@heroicons/react/24/outline';
-
-// Rename for consistency
-const Activity = ChartBarIcon;
+import { Home, Settings, Users, FileText, Activity } from './Icons';
 
 const meta = {
   title: 'Components/Navigation',
