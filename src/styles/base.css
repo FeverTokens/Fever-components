@@ -418,11 +418,19 @@ html, body {
   --foreground: 0 0% 98%;     /* #fafafa */
   --card: 0 0% 10%;           /* Dark card */
   --card-foreground: 0 0% 98%;
+  --popover: 0 0% 10%;        /* Dark popover */
+  --popover-foreground: 0 0% 98%; /* Light popover text */
   --border: 240 3.7% 15.9%;   /* Darker border */
   --input: 240 3.7% 15.9%;
   --ring: 0 84% 72%;          /* Lighter red for dark mode #f87171 */
   --primary: 0 84% 72%;       /* Lighter red for dark mode #f87171 */
   --primary-foreground: 0 0% 100%;
+  --secondary: 240 3.7% 15.9%; /* Dark gray secondary */
+  --secondary-foreground: 0 0% 98%; /* Light text on dark */
+  --muted: 240 3.7% 15.9%;    /* Dark muted background */
+  --muted-foreground: 240 5% 64.9%; /* Gray muted text */
+  --accent: 240 3.7% 15.9%;   /* Dark accent background */
+  --accent-foreground: 0 0% 98%; /* Light accent text */
   --destructive: 0 84% 72%;   /* Lighter red for dark mode #f87171 */
   --destructive-foreground: 0 0% 100%;
 }
@@ -4296,7 +4304,6 @@ span.stats-icon svg {
   border-color: var(--fever-primary);
   color: white;
   box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
-  animation: pulse-ring 2s infinite;
 }
 
 @keyframes pulse-ring {
