@@ -1318,6 +1318,12 @@ body .input-icon.input-icon > * {
   opacity: 0.5;
 }
 
+.checkbox:checked:disabled {
+  background-color: var(--fever-primary);
+  border-color: var(--fever-primary);
+  opacity: 0.6;
+}
+
 .checkbox-error {
   border-color: #ef4444;
 }
