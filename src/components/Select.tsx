@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 import '../styles/base.css';
@@ -142,6 +143,7 @@ export const Select: React.FC<SelectProps> = ({
 export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
   ({ children, className, size = 'default', ...props }, ref) => {
     const { setOpen, open, triggerRef } = useSelectContext();
+    const [isFocused, setIsFocused] = useState(false);
 
     const handleClick = () => {
       setOpen(!open);
@@ -159,17 +161,31 @@ export const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerPr
 
     return (
       <button
-        ref={triggerRef}
+        ref={(node) => {
+          triggerRef.current = node!;
+          if (typeof ref === 'function') {
+            ref(node);
+          } else if (ref) {
+            (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+          }
+        }}
         type="button"
         role="combobox"
         aria-expanded={open}
         aria-haspopup="listbox"
-        className={cn(selectTriggerVariants({ size }), className)}
+        className={cn(
+          selectTriggerVariants({ size }),
+          isFocused && 'fever-select-trigger-focused',
+          open && 'fever-select-trigger-open',
+          className
+        )}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
+        onFocus={() => setIsFocused(true)}
+        onBlur={() => setIsFocused(false)}
         {...props}
       >
-        {children}
+        <span className="fever-select-value-container">{children}</span>
         <svg
           className="fever-select-icon"
           width="16"
@@ -222,6 +238,34 @@ export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps
   ({ children, className, align = 'start', size = 'default', ...props }, ref) => {
     const { open, setOpen, triggerRef } = useSelectContext();
     const contentRef = useRef<HTMLDivElement>(null);
+    const [position, setPosition] = useState({ top: 0, left: 0, width: 0 });
+
+    const updatePosition = () => {
+      if (!triggerRef.current) return;
+      const rect = triggerRef.current.getBoundingClientRect();
+      setPosition({
+        top: rect.bottom + window.scrollY,
+        left: rect.left + window.scrollX,
+        width: rect.width,
+      });
+    };
+
+    useLayoutEffect(() => {
+      if (!open) return;
+      updatePosition();
+    }, [open]);
+
+    useEffect(() => {
+      if (!open) return;
+
+      const handleScroll = () => updatePosition();
+      window.addEventListener('resize', handleScroll);
+      window.addEventListener('scroll', handleScroll, true);
+      return () => {
+        window.removeEventListener('resize', handleScroll);
+        window.removeEventListener('scroll', handleScroll, true);
+      };
+    }, [open]);
 
     // Close on outside click
     useEffect(() => {
@@ -295,16 +339,45 @@ export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps
 
     if (!open) return null;
 
-    return (
+    if (!open) return null;
+
+    const { top, left, width } = position;
+    const alignOffset =
+      align === 'center' ? width / 2 : align === 'end' ? width : 0;
+    const transform =
+      align === 'center'
+        ? 'translateX(-50%)'
+        : align === 'end'
+        ? 'translateX(-100%)'
+        : undefined;
+
+    const content = (
       <div
-        ref={contentRef}
+        ref={(node) => {
+          contentRef.current = node;
+          if (typeof ref === 'function') {
+            ref(node);
+          } else if (ref) {
+            (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          }
+        }}
         className={cn(selectContentVariants({ align, size }), className)}
         role="listbox"
+        style={{
+          position: 'absolute',
+          top,
+          left: left + alignOffset,
+          transform,
+          minWidth: width,
+          width: Math.max(width, 200),
+        }}
         {...props}
       >
         {children}
       </div>
     );
+
+    return createPortal(content, document.body);
   }
 );
 

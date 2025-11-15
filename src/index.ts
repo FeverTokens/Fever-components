@@ -5,8 +5,20 @@
  * Based on UI validation showcase with Fever design system integration
  */
 
-// Design Tokens
-export * from './tokens';
+// Design Tokens - Explicit exports to avoid conflicts with Icons
+export {
+  colors, primary, success, warning, error, background, text, border, icon, accent, surface, gray,
+  colorCSSVariables,
+  typography, textStyles, fontFamily, fontSize, fontWeight, lineHeight, letterSpacing,
+  typographyCSSVariables,
+  spacing, sizing, borderRadius, shadows, zIndex, motion, breakpoints,
+  spacingCSSVariables,
+  iconStyles, iconVariants, iconGuidelines,
+  // Note: Not exporting 'icons' from tokens to avoid conflict with lucide-react
+  cssVariables,
+  getCSSVariable,
+  createCSSVariables
+} from './tokens';
 export { default as tokens } from './tokens';
 
 // Utilities

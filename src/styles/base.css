@@ -3989,6 +3989,10 @@ span.stats-icon svg {
   display: inline-block;
 }
 
+.fever-select-wrapper:focus-within {
+  z-index: 70;
+}
+
 /* Select Trigger */
 .fever-select-trigger {
   position: relative;
@@ -4011,10 +4015,12 @@ span.stats-icon svg {
 
 .fever-select-trigger:hover:not(:disabled) {
   border-color: var(--fever-primary);
-  background-color: var(--fever-background-subtle);
+  background-color: color-mix(in srgb, var(--fever-primary) 6%, var(--fever-background));
+  transform: translateY(-1px);
 }
 
-.fever-select-trigger:focus-visible {
+.fever-select-trigger:focus-visible,
+.fever-select-trigger-focused {
   border-color: var(--fever-primary);
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
@@ -4024,7 +4030,12 @@ span.stats-icon svg {
   cursor: not-allowed;
 }
 
-.fever-select-trigger[aria-expanded="true"] .fever-select-icon {
+.fever-select-trigger-open {
+  border-color: var(--fever-primary);
+  background-color: color-mix(in srgb, var(--fever-primary) 8%, var(--fever-background));
+}
+
+.fever-select-trigger-open .fever-select-icon {
   transform: rotate(180deg);
 }
 
@@ -4054,6 +4065,13 @@ span.stats-icon svg {
 }
 
 /* Select Value */
+.fever-select-value-container {
+  display: inline-flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
 .fever-select-value {
   flex: 1;
   text-align: left;
@@ -4070,7 +4088,7 @@ span.stats-icon svg {
 /* Select Content (Dropdown Panel) */
 .fever-select-content {
   position: absolute;
-  z-index: 50;
+  z-index: 60;
   min-width: 100%;
   overflow: hidden;
   overflow-y: auto;
