@@ -216,22 +216,22 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
   const variantClasses = {
     default: {
       base: 'rounded-md font-medium transition-colors',
-      active: 'bg-red-500/10 text-red-500 shadow-sm',
+      active: 'bg-[var(--fever-primary)]/10 text-[var(--fever-primary)] shadow-sm',
       inactive: 'text-gray-600 hover:text-gray-900 hover:bg-gray-100',
     },
     pills: {
       base: 'rounded-md font-medium transition-all',
-      active: 'bg-white text-red-500 shadow-sm',
+      active: 'bg-white text-[var(--fever-primary)] shadow-sm',
       inactive: 'text-gray-600 hover:text-gray-900 hover:bg-gray-50',
     },
     underline: {
       base: 'font-medium transition-colors border-b-2',
-      active: 'border-red-500 text-red-500',
+      active: 'border-[var(--fever-primary)] text-[var(--fever-primary)]',
       inactive: 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300',
     },
   }
 
-  const baseClasses = 'inline-flex items-center gap-2 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50'
+  const baseClasses = 'inline-flex items-center gap-2 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[var(--fever-primary)] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50'
 
   return (
     <button
@@ -286,7 +286,7 @@ export const TabsContent: React.FC<TabsContentProps> = ({
       tabIndex={0}
       data-state={isActive ? 'active' : 'inactive'}
       className={cn(
-        'mt-2 outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2',
+        'mt-2 outline-none focus-visible:ring-2 focus-visible:ring-[var(--fever-primary)] focus-visible:ring-offset-2',
         className
       )}
       hidden={!isActive && forceMount}

@@ -117,29 +117,29 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       switch (variant) {
         case 'success':
           style = {
-            backgroundColor: 'var(--fever-success)',
-            color: 'var(--fever-success-text)',
+            backgroundColor: 'color-mix(in srgb, var(--fever-success) 15%, transparent)',
+            color: 'var(--fever-success)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-medium)',
-            border: '1px solid var(--fever-success-border, var(--fever-success))',
+            border: '1px solid color-mix(in srgb, var(--fever-success) 30%, transparent)',
           };
           break;
         case 'warning':
           style = {
-            backgroundColor: 'var(--fever-warning)',
+            backgroundColor: 'color-mix(in srgb, var(--fever-warning) 15%, transparent)',
             color: 'var(--fever-warning-text)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-medium)',
-            border: '1px solid var(--fever-warning-border, var(--fever-warning))',
+            border: '1px solid color-mix(in srgb, var(--fever-warning) 30%, transparent)',
           };
           break;
         case 'error':
           style = {
-            backgroundColor: 'var(--fever-error)',
-            color: 'var(--fever-error-text)',
+            backgroundColor: 'color-mix(in srgb, var(--fever-error) 15%, transparent)',
+            color: 'var(--fever-error)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-medium)',
-            border: '1px solid var(--fever-error-border, var(--fever-error))',
+            border: '1px solid color-mix(in srgb, var(--fever-error) 30%, transparent)',
           };
           break;
         case 'neutral':
@@ -153,11 +153,11 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
           break;
         case 'primary':
           style = {
-            backgroundColor: 'var(--fever-primary)',
-            color: 'var(--fever-primary-foreground)',
+            backgroundColor: 'color-mix(in srgb, var(--fever-primary) 15%, transparent)',
+            color: 'var(--fever-primary)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-bold)',
-            border: '1px solid var(--fever-primary-border, var(--fever-primary))',
+            border: '1px solid color-mix(in srgb, var(--fever-primary) 30%, transparent)',
           };
           break;
       }

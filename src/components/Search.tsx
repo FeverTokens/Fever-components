@@ -12,9 +12,9 @@ const searchVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-gray-300 hover:border-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20',
-        filled: 'border-transparent bg-gray-100 hover:bg-gray-200 focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20',
-        outlined: 'border-2 border-gray-300 hover:border-gray-400 focus:border-red-500',
+        default: 'border-gray-300 hover:border-gray-400 focus:border-[var(--fever-primary)] focus:ring-2 focus:ring-[var(--fever-primary)]/20',
+        filled: 'border-transparent bg-gray-100 hover:bg-gray-200 focus:bg-white focus:border-[var(--fever-primary)] focus:ring-2 focus:ring-[var(--fever-primary)]/20',
+        outlined: 'border-2 border-gray-300 hover:border-gray-400 focus:border-[var(--fever-primary)]',
       },
       size: {
         sm: 'h-9 text-sm rounded-lg',
@@ -23,7 +23,7 @@ const searchVariants = cva(
       },
       state: {
         default: '',
-        error: 'border-red-500 focus:ring-red-500/20',
+        error: 'border-[var(--fever-error,#ef4444)] focus:ring-[var(--fever-error,#ef4444)]/20',
         success: 'border-green-500 focus:ring-green-500/20',
       },
       iconPosition: {
