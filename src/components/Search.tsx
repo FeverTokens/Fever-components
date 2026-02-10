@@ -8,12 +8,12 @@ import { Spinner } from './Spinner';
 import '../styles/base.css';
 
 const searchVariants = cva(
-  'w-full h-11 rounded-xl border bg-white text-base transition-all duration-200 outline-none',
+  'w-full h-11 rounded-xl border bg-[var(--fever-background)] text-base transition-all duration-200 outline-none',
   {
     variants: {
       variant: {
         default: 'border-gray-300 hover:border-gray-400 focus:border-[var(--fever-primary)] focus:ring-2 focus:ring-[var(--fever-primary)]/20',
-        filled: 'border-transparent bg-gray-100 hover:bg-gray-200 focus:bg-white focus:border-[var(--fever-primary)] focus:ring-2 focus:ring-[var(--fever-primary)]/20',
+        filled: 'border-transparent bg-gray-100 hover:bg-gray-200 focus:bg-[var(--fever-background)] focus:border-[var(--fever-primary)] focus:ring-2 focus:ring-[var(--fever-primary)]/20',
         outlined: 'border-2 border-gray-300 hover:border-gray-400 focus:border-[var(--fever-primary)]',
       },
       size: {
@@ -161,7 +161,7 @@ const Search = React.forwardRef<HTMLInputElement, SearchProps>(
         {showClearButton && currentValue && !loading && (
           <button
             type="button"
-            className="absolute z-10 flex items-center justify-center transition-colors p-1 rounded-md hover:bg-gray-100"
+            className="absolute z-10 flex items-center justify-center transition-colors p-1 rounded-md hover:bg-[var(--fever-background-subtle)]"
             style={{
               [iconPosition === 'left' ? 'right' : 'left']: clearButtonPos,
               top: '50%',

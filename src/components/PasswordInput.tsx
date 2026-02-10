@@ -44,7 +44,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
     ...props
   }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
-    const inputId = id || `password-${Math.random().toString(36).substr(2, 9)}`;
+    const inputId = id || `password-${Math.random().toString(36).slice(2, 11)}`;
 
     const actualVariant = errorText ? 'error' : successText ? 'success' : variant;
     const displayHelperText = errorText || successText || helperText;

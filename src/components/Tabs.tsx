@@ -161,8 +161,8 @@ export const TabsList: React.FC<TabsListProps> = ({
   // Container styles based on variant and orientation
   const containerClasses = {
     default: orientation === 'horizontal' ? 'flex space-x-1' : 'flex flex-col space-y-1',
-    pills: orientation === 'horizontal' ? 'inline-flex items-center gap-1 p-1 bg-gray-100 rounded-lg' : 'inline-flex flex-col gap-1 p-1 bg-gray-100 rounded-lg',
-    underline: orientation === 'horizontal' ? 'flex space-x-6 border-b border-gray-200' : 'flex flex-col space-y-2 border-l border-gray-200',
+    pills: orientation === 'horizontal' ? 'inline-flex items-center gap-1 p-1 bg-[var(--fever-background-subtle)] rounded-lg' : 'inline-flex flex-col gap-1 p-1 bg-[var(--fever-background-subtle)] rounded-lg',
+    underline: orientation === 'horizontal' ? 'flex space-x-6 border-b border-[var(--fever-border-subtle)]' : 'flex flex-col space-y-2 border-l border-[var(--fever-border-subtle)]',
   }
 
   return (
@@ -217,17 +217,17 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
     default: {
       base: 'rounded-md font-medium transition-colors',
       active: 'bg-[var(--fever-primary)]/10 text-[var(--fever-primary)] shadow-sm',
-      inactive: 'text-gray-600 hover:text-gray-900 hover:bg-gray-100',
+      inactive: 'text-[var(--fever-text-secondary)] hover:text-[var(--fever-text)] hover:bg-[var(--fever-background-subtle)]',
     },
     pills: {
       base: 'rounded-md font-medium transition-all',
-      active: 'bg-white text-[var(--fever-primary)] shadow-sm',
-      inactive: 'text-gray-600 hover:text-gray-900 hover:bg-gray-50',
+      active: 'bg-[var(--fever-background)] text-[var(--fever-primary)] shadow-sm',
+      inactive: 'text-[var(--fever-text-secondary)] hover:text-[var(--fever-text)] hover:bg-[var(--fever-background-muted)]',
     },
     underline: {
       base: 'font-medium transition-colors border-b-2',
       active: 'border-[var(--fever-primary)] text-[var(--fever-primary)]',
-      inactive: 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300',
+      inactive: 'border-transparent text-[var(--fever-text-secondary)] hover:text-[var(--fever-text)] hover:border-[var(--fever-border)]',
     },
   }
 

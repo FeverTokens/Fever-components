@@ -311,7 +311,7 @@ const CardDescription = React.forwardRef<HTMLParagraphElement, CardDescriptionPr
     return (
       <p
         ref={ref}
-        className={cn('fever-component text-gray-600', className)}
+        className={cn('fever-component text-[var(--fever-text-secondary)]', className)}
         style={{
           fontSize: 'var(--fever-text-sm)',
           fontWeight: 'var(--fever-font-normal)',

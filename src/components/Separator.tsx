@@ -20,7 +20,7 @@ const Separator = React.forwardRef<HTMLHRElement, SeparatorProps>(
         role={decorative ? 'none' : 'separator'}
         aria-orientation={orientation}
         className={cn(
-          'shrink-0 border-0 bg-gray-200',
+          'shrink-0 border-0 bg-[var(--fever-border)]',
           orientation === 'horizontal' ? 'h-[1px] w-full' : 'h-full w-[1px]',
           className
         )}

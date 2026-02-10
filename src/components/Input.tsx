@@ -47,7 +47,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     id,
     ...props
   }, ref) => {
-    const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    const inputId = id || `input-${Math.random().toString(36).slice(2, 11)}`;
     const hasIconClass = Boolean(icon);
 
     // Determine the actual variant based on error/success text
@@ -63,11 +63,15 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       return 'input-helper-text'; // Default helper text styling
     };
 
+    const helperTextId = `${inputId}-helper`;
+
     const inputElement = (
       <input
         className={cn(inputVariants({ variant: actualVariant, hasIcon: hasIconClass }), className)}
         ref={ref}
         id={inputId}
+        aria-invalid={actualVariant === 'error' ? true : undefined}
+        aria-describedby={displayHelperText ? helperTextId : undefined}
         {...props}
       />
     );
@@ -92,7 +96,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
         {content}
         {displayHelperText && (
-          <span className={getHelperTextClass()}>
+          <span id={helperTextId} className={getHelperTextClass()}>
             {displayHelperText}
           </span>
         )}

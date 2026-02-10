@@ -38,7 +38,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     id,
     ...props
   }, ref) => {
-    const textareaId = id || `textarea-${Math.random().toString(36).substr(2, 9)}`;
+    const textareaId = id || `textarea-${Math.random().toString(36).slice(2, 11)}`;
+    const helperTextId = `${textareaId}-helper`;
 
     // Determine the actual variant based on error/success text
     const actualVariant = errorText ? 'error' : successText ? 'success' : variant;
@@ -57,10 +58,13 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           className={cn(textareaVariants({ variant: actualVariant, className }))}
           ref={ref}
           id={textareaId}
+          aria-invalid={actualVariant === 'error' ? true : undefined}
+          aria-describedby={displayHelperText ? helperTextId : undefined}
           {...props}
         />
         {displayHelperText && (
           <span
+            id={helperTextId}
             className={cn(
               errorText ? 'input-error-text' :
               successText ? 'input-success-text' :

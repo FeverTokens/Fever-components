@@ -21,7 +21,7 @@ interface StrengthResult {
 
 const calculatePasswordStrength = (password: string): StrengthResult => {
   if (!password) {
-    return { level: 'weak', score: 0, label: '', color: '#e5e7eb' };
+    return { level: 'weak', score: 0, label: '', color: 'var(--fever-border, #e5e7eb)' };
   }
 
   let score = 0;
@@ -39,13 +39,13 @@ const calculatePasswordStrength = (password: string): StrengthResult => {
 
   // Determine strength level
   if (score <= 2) {
-    return { level: 'weak', score: 1, label: 'Weak', color: '#ef4444' }; // Fever Red
+    return { level: 'weak', score: 1, label: 'Weak', color: 'var(--fever-error, #ef4444)' };
   } else if (score <= 4) {
-    return { level: 'fair', score: 2, label: 'Fair', color: '#f59e0b' }; // Orange
+    return { level: 'fair', score: 2, label: 'Fair', color: 'var(--fever-warning, #f59e0b)' };
   } else if (score <= 5) {
-    return { level: 'good', score: 3, label: 'Good', color: '#eab308' }; // Yellow (warning)
+    return { level: 'good', score: 3, label: 'Good', color: 'var(--fever-warning-text, #eab308)' };
   } else {
-    return { level: 'strong', score: 4, label: 'Strong', color: '#10b981' }; // Green (success)
+    return { level: 'strong', score: 4, label: 'Strong', color: 'var(--fever-success, #10b981)' };
   }
 };
 
@@ -68,7 +68,7 @@ const PasswordStrength = React.forwardRef<HTMLDivElement, PasswordStrengthProps>
                 level <= strength.score && 'password-strength-bar-active'
               )}
               style={{
-                backgroundColor: level <= strength.score ? strength.color : '#e5e7eb',
+                backgroundColor: level <= strength.score ? strength.color : 'var(--fever-border, #e5e7eb)',
               }}
             />
           ))}
