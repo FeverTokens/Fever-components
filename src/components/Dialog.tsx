@@ -372,7 +372,10 @@ export const DialogClose = React.forwardRef<HTMLButtonElement, DialogCloseProps>
       return React.cloneElement(
         children as React.ReactElement<{ onClick?: React.MouseEventHandler }>,
         {
-          onClick: handleClick,
+          onClick: (e: React.MouseEvent) => {
+            handleClick(e as React.MouseEvent<HTMLButtonElement>);
+            (children as React.ReactElement<{ onClick?: React.MouseEventHandler }>).props.onClick?.(e);
+          },
         }
       );
     }

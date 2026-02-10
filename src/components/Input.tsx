@@ -47,7 +47,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     id,
     ...props
   }, ref) => {
-    const inputId = id || `input-${Math.random().toString(36).slice(2, 11)}`;
+    const reactId = React.useId();
+    const inputId = id || reactId;
     const hasIconClass = Boolean(icon);
 
     // Determine the actual variant based on error/success text

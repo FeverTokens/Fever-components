@@ -38,7 +38,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     id,
     ...props
   }, ref) => {
-    const textareaId = id || `textarea-${Math.random().toString(36).slice(2, 11)}`;
+    const reactId = React.useId();
+    const textareaId = id || reactId;
     const helperTextId = `${textareaId}-helper`;
 
     // Determine the actual variant based on error/success text
