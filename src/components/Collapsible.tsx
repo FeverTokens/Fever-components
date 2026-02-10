@@ -29,8 +29,8 @@ const collapsibleVariants = cva(
     variants: {
       variant: {
         default: '',
-        bordered: 'border border-gray-200 rounded-lg p-4',
-        filled: 'bg-gray-50 rounded-lg p-4',
+        bordered: 'border border-[var(--fever-border-subtle)] rounded-lg p-4',
+        filled: 'bg-[var(--fever-background-subtle)] rounded-lg p-4',
       },
     },
     defaultVariants: {
@@ -87,7 +87,7 @@ const collapsibleTriggerVariants = cva(
     variants: {
       variant: {
         default: '',
-        ghost: 'hover:bg-gray-100',
+        ghost: 'hover:bg-[var(--fever-background-muted)]',
       },
     },
     defaultVariants: {
@@ -112,12 +112,23 @@ export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, Collapsibl
     };
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
-        onClick: handleClick,
-        'aria-expanded': open,
-        'data-state': open ? 'open' : 'closed',
-        disabled,
-      } as any);
+      return React.cloneElement(
+        children as React.ReactElement<{
+          onClick?: React.MouseEventHandler<HTMLButtonElement>;
+          'aria-expanded'?: boolean;
+          'data-state'?: string;
+          disabled?: boolean;
+        }>,
+        {
+          onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+            handleClick(e);
+            (children as React.ReactElement<{ onClick?: React.MouseEventHandler<HTMLButtonElement> }>).props.onClick?.(e);
+          },
+          'aria-expanded': open,
+          'data-state': open ? 'open' : 'closed',
+          disabled,
+        }
+      );
     }
 
     return (

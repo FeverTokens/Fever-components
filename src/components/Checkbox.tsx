@@ -43,7 +43,8 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     id,
     ...props
   }, ref) => {
-    const checkboxId = id || `checkbox-${Math.random().toString(36).substr(2, 9)}`;
+    const reactId = React.useId();
+    const checkboxId = id || reactId;
     const actualVariant = errorText ? 'error' : variant;
     const displayHelperText = errorText || helperText;
 

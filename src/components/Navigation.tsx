@@ -34,15 +34,15 @@ export const Navigation: React.FC<NavigationProps> = ({
   const variantClasses = {
     default: {
       active: 'bg-[var(--fever-primary)]/20 text-[var(--fever-primary-light)] border-r-2 border-[var(--fever-primary)]',
-      inactive: 'text-gray-400 hover:text-white hover:bg-zinc-800',
+      inactive: 'text-[var(--fever-text-tertiary)] hover:text-[var(--fever-text)] hover:bg-[var(--fever-background-muted)]',
     },
     pills: {
       active: 'bg-[var(--fever-primary)] text-white shadow-sm',
-      inactive: 'text-gray-700 hover:text-black hover:bg-gray-100',
+      inactive: 'text-[var(--fever-text-secondary)] hover:text-[var(--fever-text)] hover:bg-[var(--fever-background-subtle)]',
     },
     underline: {
       active: 'border-b-2 border-[var(--fever-primary)] font-semibold text-[var(--fever-primary-light)]',
-      inactive: 'text-gray-400 hover:text-white border-b-2 border-transparent',
+      inactive: 'text-[var(--fever-text-tertiary)] hover:text-[var(--fever-text)] border-b-2 border-transparent',
     },
   }
 

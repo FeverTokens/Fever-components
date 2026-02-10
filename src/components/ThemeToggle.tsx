@@ -108,18 +108,18 @@ const FeverGlowToggle: React.FC<{
         'relative rounded-full overflow-hidden transition-all duration-500',
         sizeClass,
         isDark
-          ? 'bg-slate-900 shadow-lg'
-          : 'bg-white shadow-md border border-slate-200'
+          ? 'bg-[var(--fever-background-inverse)] shadow-lg'
+          : 'bg-[var(--fever-background)] shadow-md border border-[var(--fever-border-subtle)]'
       )}
       style={{
-        boxShadow: isDark ? '0 0 20px rgba(239, 68, 68, 0.3), 0 4px 8px rgba(0, 0, 0, 0.2)' : undefined
+        boxShadow: isDark ? '0 0 20px color-mix(in srgb, var(--fever-primary) 30%, transparent), 0 4px 8px rgba(0, 0, 0, 0.2)' : undefined
       }}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
       {/* Fever glow effect */}
       {isDark && (
         <div
-          className="absolute inset-0 bg-gradient-to-r from-red-500/20 via-red-600/20 to-red-500/20 animate-pulse-slow"
+          className="absolute inset-0 bg-gradient-to-r from-[var(--fever-primary)]/20 via-[var(--fever-primary-dark)]/20 to-[var(--fever-primary)]/20 animate-pulse-slow"
         />
       )}
 
@@ -131,7 +131,7 @@ const FeverGlowToggle: React.FC<{
             className={cn(
               'absolute inset-0 w-3 h-3 transition-all duration-500',
               isDark ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-0 rotate-180',
-              'text-red-500'
+              'text-[var(--fever-primary)]'
             )}
             fill="none"
             viewBox="0 0 24 24"
@@ -153,7 +153,7 @@ const FeverGlowToggle: React.FC<{
             className={cn(
               'absolute inset-0 w-3 h-3 transition-all duration-500',
               isDark ? 'opacity-0 scale-0 -rotate-180' : 'opacity-100 scale-100 rotate-0',
-              'text-red-400'
+              'text-[var(--fever-primary-light)]'
             )}
             fill="currentColor"
             viewBox="0 0 20 20"
@@ -165,7 +165,7 @@ const FeverGlowToggle: React.FC<{
 
       {/* Pulsing ring */}
       {isDark && (
-        <div className="absolute inset-0 rounded-full border-2 border-red-500/30 animate-ping opacity-75" />
+        <div className="absolute inset-0 rounded-full border-2 border-[var(--fever-primary)]/30 animate-ping opacity-75" />
       )}
     </button>
   );
@@ -186,7 +186,7 @@ const FeverSlideToggle: React.FC<{
       className={cn(
         'relative rounded-full p-1 transition-all duration-300 cursor-pointer',
         sizeClass,
-        'bg-slate-100 dark:bg-slate-800'
+        'bg-[var(--fever-background-subtle)] dark:bg-[var(--fever-background-inverse)]'
       )}
       role="button"
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
@@ -197,11 +197,11 @@ const FeverSlideToggle: React.FC<{
           'absolute top-1 rounded-full transition-all duration-300 ease-out',
           'h-[calc(100%-8px)] w-[calc(50%-4px)]',
           isDark
-            ? 'left-[calc(50%+4px)] bg-gradient-to-br from-red-500 to-red-600 shadow-lg'
-            : 'left-1 bg-white shadow-md'
+            ? 'left-[calc(50%+4px)] bg-gradient-to-br from-[var(--fever-primary)] to-[var(--fever-primary-dark)] shadow-lg'
+            : 'left-1 bg-[var(--fever-background)] shadow-md'
         )}
         style={{
-          boxShadow: isDark ? '0 2px 8px rgba(239, 68, 68, 0.3)' : undefined
+          boxShadow: isDark ? '0 2px 8px color-mix(in srgb, var(--fever-primary) 30%, transparent)' : undefined
         }}
       />
 
@@ -209,7 +209,7 @@ const FeverSlideToggle: React.FC<{
       <div className="relative z-10 flex items-center justify-between h-full px-1.5">
         <div className={cn(
           'flex items-center justify-center flex-1 transition-colors duration-200',
-          !isDark ? 'text-red-500' : 'text-slate-400'
+          !isDark ? 'text-[var(--fever-primary)]' : 'text-[var(--fever-text-tertiary)]'
         )}>
           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <circle cx="12" cy="12" r="5" />
@@ -219,7 +219,7 @@ const FeverSlideToggle: React.FC<{
         </div>
         <div className={cn(
           'flex items-center justify-center flex-1 transition-colors duration-200',
-          isDark ? 'text-white' : 'text-slate-400'
+          isDark ? 'text-white' : 'text-[var(--fever-text-tertiary)]'
         )}>
           <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
             <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
@@ -247,12 +247,12 @@ const FeverPulseToggle: React.FC<{
         'group',
         sizeClass,
         isDark
-          ? 'bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg'
-          : 'bg-white text-slate-700 border-2 border-slate-200 shadow-md hover:border-red-200'
+          ? 'bg-gradient-to-br from-[var(--fever-primary)] to-[var(--fever-primary-dark)] text-white shadow-lg'
+          : 'bg-[var(--fever-background)] text-[var(--fever-text)] border-2 border-[var(--fever-border-subtle)] shadow-md hover:border-[var(--fever-primary-light)]'
       )}
       style={{
         boxShadow: isDark
-          ? '0 0 25px rgba(239, 68, 68, 0.4), 0 4px 8px rgba(0, 0, 0, 0.15)'
+          ? '0 0 25px color-mix(in srgb, var(--fever-primary) 40%, transparent), 0 4px 8px rgba(0, 0, 0, 0.15)'
           : undefined
       }}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
@@ -260,8 +260,8 @@ const FeverPulseToggle: React.FC<{
       {/* Pulse rings */}
       {isDark && (
         <>
-          <div className="absolute inset-0 rounded-full bg-red-500 opacity-75 animate-ping" />
-          <div className="absolute inset-0 rounded-full bg-red-500 opacity-50 animate-pulse" />
+          <div className="absolute inset-0 rounded-full bg-[var(--fever-primary)] opacity-75 animate-ping" />
+          <div className="absolute inset-0 rounded-full bg-[var(--fever-primary)] opacity-50 animate-pulse" />
         </>
       )}
 
@@ -282,7 +282,7 @@ const FeverPulseToggle: React.FC<{
           </svg>
         ) : (
           /* Moon - shows when in LIGHT mode (to switch TO dark) */
-          <svg className="w-4 h-4 text-red-500 group-hover:text-red-600" fill="currentColor" viewBox="0 0 20 20">
+          <svg className="w-4 h-4 text-[var(--fever-primary)] group-hover:text-[var(--fever-primary-dark)]" fill="currentColor" viewBox="0 0 20 20">
             <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
           </svg>
         )}
@@ -305,7 +305,7 @@ const FeverMinimalToggle: React.FC<{
       onClick={onClick}
       className={cn(
         'rounded-lg transition-all duration-200 group',
-        'hover:bg-slate-100 dark:hover:bg-slate-800',
+        'hover:bg-[var(--fever-background-subtle)] dark:hover:bg-[var(--fever-background-inverse)]',
         'active:scale-95',
         sizeClass
       )}
@@ -317,7 +317,7 @@ const FeverMinimalToggle: React.FC<{
           className={cn(
             'absolute inset-0 transition-all duration-300',
             isDark ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-75 rotate-90',
-            'text-red-500 group-hover:text-red-600'
+            'text-[var(--fever-primary)] group-hover:text-[var(--fever-primary-dark)]'
           )}
           fill="none"
           viewBox="0 0 24 24"
@@ -339,7 +339,7 @@ const FeverMinimalToggle: React.FC<{
           className={cn(
             'absolute inset-0 transition-all duration-300',
             isDark ? 'opacity-0 scale-75 -rotate-90' : 'opacity-100 scale-100 rotate-0',
-            'text-red-400 group-hover:text-red-500'
+            'text-[var(--fever-primary-light)] group-hover:text-[var(--fever-primary)]'
           )}
           fill="currentColor"
           viewBox="0 0 20 20"
@@ -369,8 +369,8 @@ const FeverSkyToggle: React.FC<{
         // When in dark mode, show day sky (to switch TO light)
         // When in light mode, show night sky (to switch TO dark)
         isDark
-          ? 'bg-gradient-to-b from-red-400 via-red-500 to-red-600'
-          : 'bg-gradient-to-b from-slate-900 via-red-950 to-slate-950'
+          ? 'bg-gradient-to-b from-[var(--fever-primary-light)] via-[var(--fever-primary)] to-[var(--fever-primary-dark)]'
+          : 'bg-gradient-to-b from-[var(--fever-background-inverse)] via-[var(--fever-primary-dark)] to-[var(--fever-background-inverse)]'
       )}
       role="button"
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
@@ -387,11 +387,11 @@ const FeverSkyToggle: React.FC<{
       {/* Stars - show when in LIGHT mode (night sky = switch to dark) */}
       {!isDark && (
         <>
-          <div className="absolute top-1 left-2 w-0.5 h-0.5 bg-red-200 rounded-full animate-twinkle" />
-          <div className="absolute top-3 right-3 w-0.5 h-0.5 bg-red-300 rounded-full animate-twinkle-delayed" />
-          <div className="absolute top-5 left-4 w-[2px] h-[2px] bg-red-200 rounded-full animate-twinkle" />
-          <div className="absolute top-1.5 right-6 w-0.5 h-0.5 bg-orange-200 rounded-full animate-twinkle-delayed" />
-          <div className="absolute top-6 right-2 w-[2px] h-[2px] bg-red-100 rounded-full animate-twinkle" />
+          <div className="absolute top-1 left-2 w-0.5 h-0.5 bg-[var(--fever-primary-light)] rounded-full animate-twinkle" />
+          <div className="absolute top-3 right-3 w-0.5 h-0.5 bg-[var(--fever-primary-light)] rounded-full animate-twinkle-delayed" />
+          <div className="absolute top-5 left-4 w-[2px] h-[2px] bg-[var(--fever-primary-light)] rounded-full animate-twinkle" />
+          <div className="absolute top-1.5 right-6 w-0.5 h-0.5 bg-[var(--fever-primary-light)] rounded-full animate-twinkle-delayed" />
+          <div className="absolute top-6 right-2 w-[2px] h-[2px] bg-[var(--fever-primary-light)] rounded-full animate-twinkle" />
         </>
       )}
 
@@ -401,21 +401,21 @@ const FeverSkyToggle: React.FC<{
           'absolute w-4 h-4 rounded-full transition-all duration-700',
           isDark
             ? 'top-1.5 left-2 bg-yellow-100 shadow-md shadow-yellow-400/50'
-            : 'top-1.5 right-2 bg-red-200 shadow-md shadow-red-400/50'
+            : 'top-1.5 right-2 bg-[var(--fever-primary-light)] shadow-md shadow-[var(--fever-primary-light)]/50'
         )}
       >
         {/* Moon craters - show when in LIGHT mode (night sky) */}
         {!isDark && (
           <>
-            <div className="absolute top-1 left-1 w-1 h-1 bg-red-300 rounded-full" />
-            <div className="absolute bottom-1 right-1 w-0.5 h-0.5 bg-red-300 rounded-full" />
+            <div className="absolute top-1 left-1 w-1 h-1 bg-[var(--fever-primary-light)] rounded-full" />
+            <div className="absolute bottom-1 right-1 w-0.5 h-0.5 bg-[var(--fever-primary-light)] rounded-full" />
           </>
         )}
       </div>
 
       {/* Fever glow effect for night sky (light mode) */}
       {!isDark && (
-        <div className="absolute inset-0 bg-gradient-to-t from-red-900/30 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--fever-primary-dark)]/30 via-transparent to-transparent pointer-events-none" />
       )}
     </div>
   );

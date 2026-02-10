@@ -246,12 +246,15 @@ DrawerDescription.displayName = 'DrawerDescription';
 const DrawerClose = React.forwardRef<HTMLButtonElement, DrawerCloseProps>(
   ({ className, children, asChild = false, onClick, ...props }, ref) => {
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children as React.ReactElement<any>, {
-        onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
-          if (onClick) onClick(e);
-          if (children.props.onClick) children.props.onClick(e);
-        },
-      });
+      return React.cloneElement(
+        children as React.ReactElement<{ onClick?: React.MouseEventHandler<HTMLButtonElement> }>,
+        {
+          onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+            if (onClick) onClick(e);
+            (children as React.ReactElement<{ onClick?: React.MouseEventHandler<HTMLButtonElement> }>).props.onClick?.(e);
+          },
+        }
+      );
     }
 
     return (

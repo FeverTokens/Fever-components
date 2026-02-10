@@ -107,7 +107,7 @@ export const Dropdown: React.FC<DropdownProps> = ({ children }) => {
 // Dropdown Trigger
 export const DropdownTrigger = React.forwardRef<HTMLButtonElement, DropdownTriggerProps>(
   ({ children, asChild, className, ...props }, ref) => {
-    const { setOpen, triggerRef } = useDropdownContext();
+    const { open, setOpen, triggerRef } = useDropdownContext();
 
     const handleClick = () => {
       setOpen((prev) => !prev);
@@ -119,7 +119,7 @@ export const DropdownTrigger = React.forwardRef<HTMLButtonElement, DropdownTrigg
         ref: triggerRef,
         onClick: handleClick,
         'aria-haspopup': 'true',
-        'aria-expanded': useDropdownContext().open,
+        'aria-expanded': open,
       });
     }
 
@@ -130,7 +130,7 @@ export const DropdownTrigger = React.forwardRef<HTMLButtonElement, DropdownTrigg
         className={cn('fever-dropdown-trigger', className)}
         onClick={handleClick}
         aria-haspopup="true"
-        aria-expanded={useDropdownContext().open}
+        aria-expanded={open}
         {...props}
       >
         {children}

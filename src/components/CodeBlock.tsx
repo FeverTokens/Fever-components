@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Check, Clipboard } from 'lucide-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Button } from './Button';
@@ -209,8 +209,8 @@ export function CodeBlock({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       onCopy?.();
-    } catch (err) {
-      console.error('Failed to copy code to clipboard:', err);
+    } catch {
+      // Clipboard write failed silently (e.g., permissions denied)
     }
   };
 
@@ -262,7 +262,10 @@ export function CodeBlock({
   };
 
   // Highlight the code (skip for terminal theme)
-  const highlightedCode = isTerminal ? code : highlightCode(code, language, isDark);
+  const highlightedCode = useMemo(
+    () => isTerminal ? code : highlightCode(code, language, isDark),
+    [code, language, isDark, isTerminal]
+  );
 
   return (
     <div className={codeBlockStyles({ theme, className })}>

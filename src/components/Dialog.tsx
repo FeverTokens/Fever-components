@@ -76,12 +76,15 @@ export const DialogTrigger: React.FC<DialogTriggerProps> = ({
   };
 
   if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children, {
-      onClick: (e: React.MouseEvent) => {
-        handleClick();
-        children.props.onClick?.(e);
-      },
-    } as any);
+    return React.cloneElement(
+      children as React.ReactElement<{ onClick?: React.MouseEventHandler }>,
+      {
+        onClick: (e: React.MouseEvent) => {
+          handleClick();
+          (children as React.ReactElement<{ onClick?: React.MouseEventHandler }>).props.onClick?.(e);
+        },
+      }
+    );
   }
 
   return (
@@ -366,9 +369,15 @@ export const DialogClose = React.forwardRef<HTMLButtonElement, DialogCloseProps>
     };
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
-        onClick: handleClick,
-      } as any);
+      return React.cloneElement(
+        children as React.ReactElement<{ onClick?: React.MouseEventHandler }>,
+        {
+          onClick: (e: React.MouseEvent) => {
+            handleClick(e as React.MouseEvent<HTMLButtonElement>);
+            (children as React.ReactElement<{ onClick?: React.MouseEventHandler }>).props.onClick?.(e);
+          },
+        }
+      );
     }
 
     return (

@@ -339,8 +339,6 @@ export const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps
 
     if (!open) return null;
 
-    if (!open) return null;
-
     const { top, left, width } = position;
     const alignOffset =
       align === 'center' ? width / 2 : align === 'end' ? width : 0;

@@ -73,7 +73,8 @@ const formatFileSize = (bytes: number): string => {
 };
 
 // Helper function to generate unique ID
-const generateId = (): string => Math.random().toString(36).substr(2, 9);
+let fileIdCounter = 0;
+const generateId = (): string => `file-${++fileIdCounter}`;
 
 // Helper function to get file type icon
 const getFileIcon = (file: File): string => {
