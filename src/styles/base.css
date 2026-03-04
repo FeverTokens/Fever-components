@@ -1001,7 +1001,7 @@ html, body {
   border-color: var(--fever-primary);
   color: var(--fever-text);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--fever-primary) 30%, transparent);
 }
 
 /* Context-aware button hovers */
@@ -1024,7 +1024,7 @@ html, body {
   color: var(--fever-text);
   border-color: var(--fever-primary);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--fever-primary) 30%, transparent);
 }
 
 .btn-ghost {

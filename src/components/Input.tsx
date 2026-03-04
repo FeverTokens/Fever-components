@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 import '../styles/base.css';
@@ -47,7 +47,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     id,
     ...props
   }, ref) => {
-    const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    const reactId = useId();
+    const inputId = id || `input-${reactId}`;
     const hasIconClass = Boolean(icon);
 
     // Determine the actual variant based on error/success text

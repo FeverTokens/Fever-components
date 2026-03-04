@@ -126,6 +126,20 @@ export type { ThemeToggleProps } from './components/ThemeToggle';
 
 // All components are complete and exported above
 
+// PAYPS-specific components
+export { DataTable } from './components/DataTable';
+export type { DataTableColumn, DataTableProps } from './components/DataTable';
+export { Toggle } from './components/Toggle';
+export type { ToggleProps } from './components/Toggle';
+export { DatePicker } from './components/DatePicker';
+export type { DatePickerProps } from './components/DatePicker';
+export { Accordion } from './components/Accordion';
+export type { AccordionItem, AccordionProps } from './components/Accordion';
+export { PieChart } from './components/PieChart';
+export type { PieChartDataItem, PieChartProps } from './components/PieChart';
+export { LineChart } from './components/LineChart';
+export type { LineChartProps } from './components/LineChart';
+
 // Version info
 export const version = '1.0.0';
 export const name = '@fever/components';

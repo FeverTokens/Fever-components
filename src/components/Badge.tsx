@@ -117,29 +117,29 @@ const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
       switch (variant) {
         case 'success':
           style = {
-            backgroundColor: 'color-mix(in srgb, var(--fever-success) 15%, transparent)',
-            color: 'var(--fever-success)',
+            backgroundColor: 'var(--fever-success)',
+            color: 'var(--fever-success-text)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-medium)',
-            border: '1px solid color-mix(in srgb, var(--fever-success) 30%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--fever-success-text) 30%, transparent)',
           };
           break;
         case 'warning':
           style = {
-            backgroundColor: 'color-mix(in srgb, var(--fever-warning) 15%, transparent)',
+            backgroundColor: 'var(--fever-warning)',
             color: 'var(--fever-warning-text)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-medium)',
-            border: '1px solid color-mix(in srgb, var(--fever-warning) 30%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--fever-warning-text) 30%, transparent)',
           };
           break;
         case 'error':
           style = {
-            backgroundColor: 'color-mix(in srgb, var(--fever-error) 15%, transparent)',
-            color: 'var(--fever-error)',
+            backgroundColor: 'var(--fever-error)',
+            color: 'var(--fever-error-text)',
             fontSize: 'var(--fever-text-xs)',
             fontWeight: 'var(--fever-font-medium)',
-            border: '1px solid color-mix(in srgb, var(--fever-error) 30%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--fever-error-text) 30%, transparent)',
           };
           break;
         case 'neutral':
